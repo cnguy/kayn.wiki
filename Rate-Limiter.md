@@ -18,7 +18,7 @@ for (var i = 0; i < 15; ++i) {
   k.Champion.list('euw', count)
 }
 ```
-This should output something like ```api: 20779.116ms```.
+This should output something like ```api: 11820.972ms```.
 
 To test that it works with retry headers, just run the program
 while sending a few requests from your browser to intentionally
