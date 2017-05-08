@@ -24,7 +24,7 @@ Check out [SUMMONER-V3](https://github.com/ChauTNguyen/kindred-api/wiki/SUMMONER
 * All standard endpoints covered but tournament endpoints.
 * Supports both **callbacks** and **promises**.
 * Rate limiter that is **enforced per region** and **follows retry headers**.
-    * Retries on 429 and >= 500.
+    * Retries on 429 and >= 500. (Doesn't retry on 404)
 * Built-in **parameter checks** so you can hopefully refer to documentation less! :)
 * Built-in **caching** (in-memory and Redis).
     * **Customized expiration timers**. You can set a timer for each endpoint type. Refer to [Caching](https://github.com/ChauTNguyen/kindred-api/wiki/Caching) for more info.
@@ -230,6 +230,8 @@ k.Static.Champion
 ```
 
 # Known Issues
+
+## Rate Limiter is not as optimized as it should be.
 
 ## Promises retry on 404.
 
