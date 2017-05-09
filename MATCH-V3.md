@@ -65,6 +65,13 @@ k.Matchlist.by.id(32932398, KindredAPI.print)
 
 ```javascript
 k.Matchlist.by.name('Contractz', KindredAPI.print)
+
+const opts = {
+  queue: [QUEUES.TEAM_BUILDER_RANKED_SOLO, QUEUES.RANKED_FLEX_SR],
+  champion: 81 // Ezreal
+}
+
+k.Matchlist.by.name('Contractz', opts, KindredAPI.print)
 ```
 
 ### Object Param + Callback
