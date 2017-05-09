@@ -19,6 +19,7 @@ Check out [SUMMONER-V3](https://github.com/ChauTNguyen/kindred-api/wiki/SUMMONER
 * [How the Methods Work](#how-the-methods-work)
 * [Quickstart](#quickstart)
 * [Known Issues](#known-issues)
+* [Changelog](https://github.com/ChauTNguyen/kindred-api/blob/master/CHANGELOG.md)
 
 # Core Features
 * All standard endpoints covered but tournament endpoints.
