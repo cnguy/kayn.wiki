@@ -5,6 +5,7 @@ To run these tests (if you wish to contribute or confirm functionality before te
 Here's a shortcut:
 
 ```
+git clone https://github.com/ChauTNguyen/kindred-api.git
 mv .env.example .env && echo "YOUR_KEY" >> .env
 yarn && yarn test
 ```
