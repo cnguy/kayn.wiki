@@ -20,6 +20,24 @@ for (var i = 0; i < 15; ++i) {
 ```
 This should output something like ```api: 11820.972ms```.
 
+```javascript
+var num = 1300 // # of requests
+
+function count(err, data) {
+  if (data) --num
+  if (err) console.error(err)
+  if (num == 0) console.timeEnd('api')
+}
+
+console.time('api')
+for (var i = 0; i < 100; ++i) {
+  k.Champion.list('na', count)
+  k.Champion.list('kr', count)
+  k.Champion.list('euw', count)
+}
+```
+This should output something like ```api: 100186.515ms```.
+
 To test that it works with retry headers, just run the program
 while sending a few requests from your browser to intentionally
 rate limit yourself.
