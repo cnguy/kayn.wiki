@@ -3,11 +3,15 @@
 * [Initialization][initialization]
 * [Rate Limiter][rate-limiter]
 * [Caching][caching]
+* [Changelog][changelog]
+* [Tests][tests]
 
 [home]: https://github.com/ChauTNguyen/kindred-api/wiki
 [initialization]: https://github.com/ChauTNguyen/kindred-api/wiki/Initialization
 [rate-limiter]: https://github.com/ChauTNguyen/kindred-api/wiki/Rate-Limiter
 [caching]: https://github.com/ChauTNguyen/kindred-api/wiki/Caching
+[tests]: https://github.com/ChauTNguyen/kindred-api/wiki/Tests
+[changelog]: https://github.com/ChauTNguyen/kindred-api/blob/master/CHANGELOG.md
 
 ## Endpoints
 * [CHAMPION-MASTERY-V3][champion-mastery-v3]
