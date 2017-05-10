@@ -21,7 +21,7 @@ for (var i = 0; i < 15; ++i) {
 This should output something like ```api: 11820.972ms```.
 
 ```javascript
-var num = 1300 // # of requests
+var num = 300 // # of requests
 
 function count(err, data) {
   if (data) --num
