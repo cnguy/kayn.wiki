@@ -54,6 +54,7 @@ var k = new KindredAPI.Kindred({
     SUMMONER: TIME_CONSTANTS.DAY
   }
 })
+```
 
 To test basic caching, run the below code:
 
