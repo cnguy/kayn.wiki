@@ -4,6 +4,8 @@ It's primitive and simply just bursts the requests all at once whenever possible
 
 # Note, a spaced-out rate limiter is in the works.
 
+# Burst
+
 So for example, with a rate limit of 10r/10s, say you want to send 35 requests almost all at the same time:
 1. Request #1 is accepted, and your rate limit starts.
 2. Requests #2-10 are accepted in almost the same second.
