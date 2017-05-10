@@ -6,10 +6,5 @@ Here's a shortcut:
 
 ```
 mv .env.example .env && echo "YOUR_KEY" >> .env
-```
-
-Then in your terminal, run:
-
-```
-yarn test
+yarn && yarn test
 ```
