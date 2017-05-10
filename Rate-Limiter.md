@@ -1,5 +1,22 @@
 So basically, I'm using [psuedonym117's Python wrapper](https://github.com/pseudonym117/Riot-Watcher)'s rate limiter class and modified it a bunch to make it work. I'm simply doing a primitive rate-limiting-by-timestamps approach, nothing fancy.
 
+It's primitive and simply just bursts the requests all at once whenever possible.
+
+So for example, with a rate limit of 10r/10s, say you want to send 35 requests almost all at the same time:
+1. Request #1 is accepted, and your rate limit starts.
+2. Requests #2-10 are accepted in almost the same second.
+3. You are now rate limited until 10 seconds from Request #1.
+4. Rate limit is now lifted.
+
+5. Same as above (#+10).
+
+6. Same as above (#+10).
+
+Now we want to process the last 5 requests.
+6. Rate limit now lifted, and the five requests are processed here and we're done.
+
+Which should net us an execution time of around 30000 + milliseconds of code execution.
+
 You can test out the rate limiter (and see that it supports simultaneous requests to multiple regions) with the following code:
 
 ```javascript
