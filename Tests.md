@@ -2,9 +2,10 @@ As of May 10 3:40 AM, I have added a bunch of simple tests to test for regressio
 
 To run these tests (if you wish to contribute or confirm functionality before testing out the library) just change ```.env.example```'s placeholder to your actual key and rename it to ```.env```.
 
+Here's a shortcut:
+
 ```
-// .env.example -> .env
-KEY=RGAPI-la-la-la
+mv .env.example .env && echo "YOUR_KEY" >> .env
 ```
 
 Then in your terminal, run:
