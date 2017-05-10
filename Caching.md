@@ -54,3 +54,12 @@ var k = new KindredAPI.Kindred({
     SUMMONER: TIME_CONSTANTS.DAY
   }
 })
+
+To test basic caching, run the below code:
+
+```javascript
+// initialize Kindred QuickStart
+k.Summoner.by.name('Contractz')
+ .then(data => k.Summoner.by.name('Contractz'))
+ .catch(error => console.error(error))
+```
