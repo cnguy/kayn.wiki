@@ -90,7 +90,7 @@ for (var i = 0; i < 15; ++i) {
   k.Champion.list('euw', count)
 }
 ```
-This should output something like ```api: 15779.552ms```, unlike in the Burst example where it is ```11820.972ms```. The final 5 requests were spread over the last extra 5 seconds.
+This should output something like ```api: 15779.552ms```, unlike in the Burst example where it is ```11820.972ms```. The final 5 requests were spread over the last extra 3-4 seconds.
 
 Note, if you sent the maximum number of requests (20 instead of 15), you would be at around ```api: 19500ms``` naturally.
 
