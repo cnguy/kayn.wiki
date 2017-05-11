@@ -1,11 +1,13 @@
 # Kindred
-Kindred is a Node.js wrapper with built-in rate-limiting (enforced per region), caching (in-memory and Redis), and parameter checking on top of [Riot's League of Legends API](http://www.developer.riotgames.com).
+Kindred is a Node.js wrapper with built-in rate-limiting (enforced per region, burst vs spread), caching (in-memory and Redis), and parameter checking on top of [Riot's League of Legends API](http://www.developer.riotgames.com).
 
 To get started, run one of the following!
 ```
 1) yarn add kindred-api
 2) npm install --save kindred-api
 ```
+
+### Treat my [versioning](https://github.com/ChauTNguyen/kindred-api/blob/master/CHANGELOG.md). as 0.x.y!
 
 # Refer to [Wiki](https://github.com/ChauTNguyen/kindred-api/wiki) for Documentation and Working Examples!
 Currently, I'm changing the format of how methods are presented so that it's much easier
@@ -128,9 +130,14 @@ for working, copy-pastable examples.
 ```javascript
 var KindredAPI = require('kindred-api')
 var REGIONS = KindredAPI.REGIONS
-var QUEUES = KindredAPI.QUEUE_TYPES
+var QUEUES = KindredAPI.QUEUE_TYPES // numbers for match endpoints
 var debug = true
 var k = KindredAPI.QuickStart('YOUR_KEY', REGIONS.NORTH_AMERICA, debug)
+var Q_STRINGS = KindredAPI.QUEUE_STRINGS // strings for editor convenience
+
+// Make sure to read `How the methods work` to understand the difference between
+// get/noun functions VS by.id/list.
+k.Challenger.list(Q_STRINGS.RANKED_SOLO_5x5)
 
 /* Summoners! */
 k.Summoner.get({ id: 32932398 }, KindredAPI.print)
@@ -231,6 +238,17 @@ k.Static.Champion
 ```
 
 # Known Issues
+
+## Burst rate limiter would not work well for production.
+
+Good explanation by Matviy##4429 in #RiotAPIDevCommunity
+
+```
+The issue with the "burst and stop" method is that the API queues all incoming requests and can only process them so fast. If the requests get stale in the queue (few seconds), then the API won't even try processing them and will just return an error 500 instead.
+You'll see this if you burst more than a few hundred requests or so at once, a couple will go through, and then suddenly you'll get a few hundred 500 errors all at once
+```
+
+This is now in the [TODO](https://github.com/ChauTNguyen/kindred-api/blob/master/TODO.md).
 
 ## Both caches currently (JS in-memory, Redis) are primitive implementations, and can possibly exceed memory limitations.
 
