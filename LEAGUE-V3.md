@@ -23,6 +23,8 @@ k.Challenger.list('RANKED_FLEX_SR')
 k.Challenger.list('RANKED_FLEX_SR', REGIONS.KOREA)
             .then(data => console.log(data))
             .catch(error => console.error(error))
+
+k.Challenger.list(REGIONS.KOREA, KindredAPI.print)
 ```
 
 ### Object Param + Callback
@@ -64,6 +66,8 @@ k.Master.list('RANKED_FLEX_SR')
 k.Master.list('RANKED_FLEX_SR', REGIONS.KOREA)
         .then(data => console.log(data))
         .catch(error => console.error(error))
+
+k.Master.list(REGIONS.KOREA, KindredAPI.print)
 ```
 
 ### Object Param + Callback
