@@ -1,8 +1,7 @@
-So basically, I'm using [psuedonym117's Python wrapper](https://github.com/pseudonym117/Riot-Watcher)'s rate limiter class and modified it a bunch to make it work. I'm simply doing a primitive rate-limiting-by-timestamps approach, nothing fancy.
+There are currently two forms of rate limiter (both quite primitive).
 
-It's primitive and simply just bursts the requests all at once whenever possible.
-
-# Note, a spaced-out rate limiter is in the works.
+1. [Burst](#burst)
+2. [Spread](#spread)
 
 # Burst
 
@@ -64,3 +63,35 @@ while sending a few requests from your browser to intentionally
 rate limit yourself.
 
 Because of these lines, ```if (data) --num``` and ```if (num == 0) console.timeEnd('api')```, you can tell if all your requests went through.
+
+# Spread
+
+Since spreading out requests naturally mean requests fill up the window more tightly, the execution time should be longer. Right now, I spread the requests by basically adding a rate limiter per 1~s (it's not actually 1s).
+
+So basically, the number of requests you can make per 10 seconds will be divided by 10.
+
+So if you are using a DEV key, you'll make 1 request at almost a rate of 1s.
+If you are using a PROD key, you'll make 50 requests at almost a rate of 1s.
+
+
+```javascript
+var num = 45 // # of requests
+
+function count(err, data) {
+  if (data) --num
+  if (err) console.error(err)
+  if (num == 0) console.timeEnd('api')
+}
+
+console.time('api')
+for (var i = 0; i < 15; ++i) {
+  k.Champion.list('na', count)
+  k.Champion.list('kr', count)
+  k.Champion.list('euw', count)
+}
+```
+This should output something like ```api: 15779.552ms```, unlike in the Burst example where it is ```11820.972ms```. The final 5 requests were spread over the last extra 5 seconds.
+
+Note, if you sent the maximum number of requests (20 instead of 15), you would be at around ```api: 19500ms``` naturally.
+
+The next burst example should output something like ```api: 109209.904ms```. There's an extra 9 seconds here, but I'm pretty sure this is because of code execution time and faulty math. Nonetheless, it is still spread.
