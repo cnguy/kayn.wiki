@@ -8,13 +8,14 @@
 * [Retrieve supported languages data.](#retrieve-supported-languages-data)
 * [Retrieve map data.](#retrieve-map-data)
 * [Retrieves mastery list.](#retrieves-mastery-list)
-* []()
-* []()
-* []()
-* []()
-* []()
-* []()
-* []()
+* [Retrieves mastery item by ID.](#retrieves-mastery-item-by-id)
+* [Retrieve profile icons.](#retrieve-profile-icons)
+* [Retrieve realm data.](#retrieve-realm-data)
+* [Retrieves rune list.](#retrieves-rune-list)
+* [Retrieves rune by ID.](#retrieves-rune-by-id)
+* [Retrieves summoner spell list.](#retrieves-summoner-spell-list)
+* [Retrieves summoner spell by ID.](#retrieves-summoner-spell-by-id)
+* [Retrieve version data.](#retrieve-version-data)
 
 # Retrieves champion list.
 **/lol/static-data/v3/champions**
@@ -250,65 +251,237 @@ const config = {
 k.Static.masteries(config, KindredAPI.print)
 ```
 
-10. **/lol/static-data/v3/profile-icons**
-    * Retrieve profile icons. (REST)
-    * getStaticProfileIconList([options], [region], [cb])
-        * Namespaced Functions: *Static.ProfileIcon.list*
-        * Example 1: ```k.Static.ProfileIcon.list(KindredAPI.print)```
-    * getProfileIcons({ region, options (object) }, cb)
-        * Namespaced Functions:  *Static.getProfileIcons, Static.profileIcons*
-        * Example 1: ```k.Static.profileIcons(KindredAPI.print)```
-11. **/lol/static-data/v3/realms**
-    * Retrieve realm data. (REST)
-    * getStaticRealmList([region], [cb])
-        * Namespaced Functions: *Static.Realm.list*
-        * Example 1: ```k.Static.Realm.list(KindredAPI.print)```
-        * Example 2: ```k.Static.Realm.list(REGIONS.KOREA, KindredAPI.print)```
-    * getRealmData({ region }, cb)
-        * Namespaced Functions: *Static.getRealmData, Static.realmData, Static.realm, Static.realms*
-        * Example 1: ```k.Static.realmData().then(data => console.log(data))```
-12. **/lol/static-data/v3/runes**
-    * Retrieves rune list. (REST)
-    * getStaticRuneList([region], [options], [cb])
-        * Namespaced Functions: *Static.Rune.list*
-        * Example 1: ```k.Static.Rune.list({ runeListData: 'image' }, KindredAPI.print)```
-    * getRuneList({ region, options (object) }, cb)
-        * Namespaced Functions: *Static.getRunes, Static.runes*
-        * Example 1: ```k.Static.runes().then(data => console.log(data))```
-        * Example 2: ```k.Static.runes({ options: { runeListData: 'basic' } }, KindredAPI.print)```
-13. **/lol/static-data/v3/runes/{id}**
-    * Retrieves rune by its unique id. (REST)
-    * getStaticRuneById(id, [region], [options], [cb])
-        * Namespaced Functions: *Static.Rune.by.id*
-        * Example 1: ```k.Static.Rune.by.id(10002, { runeData: 'image' }, KindredAPI.print)```
-    * getRune({ region, id/runeId (int), options (object) }, cb)
-        * Namespaced Functions: *Static.getRune, Static.rune*
-        * Example 1: ```k.Static.rune({ id: 10002 }, KindredAPI.print)```
-        * Example 2: ```k.Static.rune({ id: 10001, options: { runeData: 'image' } }, KindredAPI.print)```
-14. **/lol/static-data/v3/summoner-spells**
-    * Retrieves summoner spell list. (REST)
-    * getStaticSummonerSpellList([options], [region], [cb])
-        * Namespaced Functions: *Static.SummonerSpell.list*
-        * Example 1: ```k.Static.SummonerSpell.list(KindredAPI.print)```
-        * Example 2: ```k.Static.SummonerSpell.list({ dataById: true }, KindredAPI.print)```
-    * getSummonerSpells({ region, options (object) }, cb)
-        * Namespaced Functions: *Static.getSummonerSpells, Static.summonerSpells, Static.spells*
-        * Example 1: ```k.Static.spells(KindredAPI.print)```
-        * Example 2: ```k.Static.spells({ options: { spellData: 'cost', dataById: true } }, KindredAPI.print)```
-15. **/lol/static-data/v3/summoner-spells/{id}**
-    * Retrieves summoner spell by its unique id. (REST)
-    * getStaticSummonerSpellById(id, [options], [region], [cb])
-        * Namespaced Functions: *Static.SummonerSpell.by.id*
-        * Example 1: ```k.Static.SummonerSpell.by.id(3, { spellData: 'cooldown' }, KindredAPI.print)```
-    * getSummonerSpell({ region, id/spellId/summonerSpellId (int), options (object) }, cb)
-        * Namespaced Functions: *Static.getSummonerSpell, Static.summonerSpell, Static.spell*
-        * Example 1: ```k.Static.spell({ id: 31 }, KindredAPI.print)```
-        * Example 2: ```k.Static.spell({ id: 31, options: { spellData: 'cooldown' } }, KindredAPI.print)```
-16. **/lol/static-data/v3/versions**
-    * Retrieve version data. (REST)
-    * getStaticVersionList([region], [cb])
-        * Namespaced Functions: *Static.Version.list*
-        * Example 1: ```k.Static.Version.list(KindredAPI.print)```
-    * getVersionData({ region }, cb)
-        * Namespaced Functions: *Static.getVersionData, Static.versionData, Static.version, Static.versions*
-        * Example 1: ```k.Static.versions(rprint)```
+# Retrieves mastery item by ID.
+**/lol/static-data/v3/masteries/{id}**
+
+### Standard Params
+* getStaticMasteryById(id, [options], [region], [cb])
+* Namespaced Functions: *Static.Mastery.by.id*
+
+```javascript
+const id = 6323
+
+k.Static.Mastery.by.id(id, { masteryData: 'image' }, KindredAPI.print)
+
+k.Static.Mastery.by.id(id)
+ .then(data => console.log(data))
+ .catch(error => console.error(error))
+ 
+const options = {
+    masteryData: ['image', 'sanitizedDescription']
+}
+
+k.Static.Mastery.by.id(id, options, KindredAPI.print)
+```
+
+### Object Param + Callback
+* getMastery({ region, id/masteryId (int), options (object) }, cb)
+* Namespaced Functions: *Static.getMastery, Static.mastery*
+
+```javascript
+k.Static.mastery({ id: 6323 }, KindredAPI.print)
+
+const config = {
+    id: 6323,
+    region: REGIONS.NORTH_AMERICA,
+    options: {
+        masteryData: ['image', 'sanitizedDescription']
+    }
+}
+
+k.Static.mastery(config, KindredAPI.print)
+```
+
+# Retrieve profile icons.
+**/lol/static-data/v3/profile-icons**
+
+### Standard Params
+* getStaticProfileIconList([options], [region], [cb])
+* Namespaced Functions: *Static.ProfileIcon.list*
+
+```javascript
+k.Static.ProfileIcon.list(KindredAPI.print)
+```
+
+### Object Param + Callback
+* getProfileIcons({ region, options (object) }, cb)
+* Namespaced Functions:  *Static.getProfileIcons, Static.profileIcons*
+
+```javascript
+k.Static.profileIcons(KindredAPI.print)
+
+const config = {
+  options: {
+    version: '7.9.1',
+    locale: 'ko_KR'
+  }
+}
+
+k.Static.profileIcons(config, KindredAPI.print)
+```
+
+# Retrieve realm data.
+**/lol/static-data/v3/profile-icons**
+
+### Standard Params
+* getStaticRealmList([region], [cb])
+* Namespaced Functions: *Static.Realm.list*
+
+```javascript
+k.Static.Realm.list(KindredAPI.print)
+k.Static.Realm.list(REGIONS.KOREA, KindredAPI.print)
+```
+
+### Object Param + Callback
+* getRealmData({ region }, cb)
+* Namespaced Functions: *Static.getRealmData, Static.realmData, Static.realm, Static.realms*
+
+```javascript
+k.Static.realmData().then(data => console.log(data))
+```
+
+# Retrieves rune list.
+**/lol/static-data/v3/runes**
+
+### Standard Params
+* getStaticRuneList([region], [options], [cb])
+* Namespaced Functions: *Static.Rune.list*
+
+```javascript
+k.Static.Rune.list({ runeListData: 'image' }, KindredAPI.print)
+```
+
+### Object Param + Callback
+* getRuneList({ region, options (object) }, cb)
+* Namespaced Functions: *Static.getRunes, Static.runes*
+
+```javascript
+k.Static.runes().then(data => console.log(data))
+
+const config = {
+    options: {
+        runeListData: ['basic', 'sanitizedDescription']
+    },
+    region: REGIONS.KOREA
+}
+
+k.Static.runes(config, KindredAPI.print)
+```
+
+# Retrieves rune by ID.
+**/lol/static-data/v3/runes/{id}**
+
+### Standard Params
+* getStaticRuneById(id, [region], [options], [cb])
+* Namespaced Functions: *Static.Rune.by.id*
+
+```javascript
+const rune = 10002
+
+k.Static.Rune.by.id(rune, { runeData: 'image' }, KindredAPI.print)
+k.Static.Rune.by.id(rune)
+ .then(data => console.log(data))
+ .catch(error => console.error(error))
+```
+
+### Object Param + Callback
+* getRune({ region, id/runeId (int), options (object) }, cb)
+* Namespaced Functions: *Static.getRune, Static.rune*
+
+```javascript
+k.Static.rune({ id: 10002 }, KindredAPI.print)
+
+const config = {
+    id: 10001,
+    options: {
+        runeData: 'image',
+        version: '7.9.1'
+    },
+    region: REGIONS.KOREA
+}
+
+k.Static.rune(config, KindredAPI.print)
+```
+
+# Retrieves summoner spell list.
+**/lol/static-data/v3/summoner-spells**
+
+### Standard Params
+* getStaticSummonerSpellList([options], [region], [cb])
+* Namespaced Functions: *Static.SummonerSpell.list*
+
+```javascript
+k.Static.SummonerSpell.list(KindredAPI.print)
+k.Static.SummonerSpell.list({ dataById: true }, KindredAPI.print)
+k.Static.SummonerSpell.list(REGIONS.KOREA, KindredAPI.print)
+k.Static.SummonerSpell.list({ dataById: true }, REGIONS.KOREA, KindredAPI.print)
+```
+
+### Object Param + Callback
+* getSummonerSpells({ region, options (object) }, cb)
+* Namespaced Functions: *Static.getSummonerSpells, Static.summonerSpells, Static.spells*
+
+```javascript
+k.Static.spells(KindredAPI.print)
+
+const options = {
+    spellListData: 'cost',
+    dataById: true
+}
+
+k.Static.spells({ options }, KindredAPI.print)
+```
+
+# Retrieves summoner spell by ID.
+**/lol/static-data/v3/summoner-spells/{id}**
+
+### Standard Params
+* getStaticSummonerSpellById(id, [options], [region], [cb])
+* Namespaced Functions: *Static.SummonerSpell.by.id*
+
+```javascript
+const spell = 3
+k.Static.SummonerSpell.by.id(spell, { spellData: 'cooldown' }, KindredAPI.print)
+k.Static.SummonerSpell.by.id(spell, KindredAPI.print)
+k.Static.SummonerSpell.by.id(spell, REGIONS.KOREA, KindredAPI.print)
+```
+
+### Object Param + Callback
+* getSummonerSpell({ region, id/spellId/summonerSpellId (int), options (object) }, cb)
+* Namespaced Functions: *Static.getSummonerSpell, Static.summonerSpell, Static.spell*
+
+```javascript
+k.Static.spell({ id: 31 }, KindredAPI.print)
+
+const region = REGIONS.BRAZIL
+
+const config = {
+    id: 31,
+    region: REGIONS.BRAZIL,
+    options: {
+        spellData: 'cooldown'
+    }
+}
+
+k.Static.spell(config, KindredAPI.print)
+```
+
+# Retrieve version data.
+**/lol/static-data/v3/versions**
+
+### Standard Params
+* getStaticVersionList([region], [cb])
+* Namespaced Functions: *Static.Version.list*
+
+```javascript
+k.Static.Version.list(KindredAPI.print)
+k.Static.Version.list(REGIONS.KOREA, KindredAPI.print)
+```
+
+### Object Param + Callback
+* getVersionData({ region }, cb)
+* Namespaced Functions: *Static.getVersionData, Static.versionData, Static.version, Static.versions*
+
+```javascript
+k.Static.versions(KindredAPI.print)
+```
