@@ -5,6 +5,8 @@ There are currently two forms of rate limiter (both quite primitive).
 
 # Burst
 
+Burst is the default rate limiter.
+
 So for example, with a rate limit of 10r/10s, say you want to send 35 requests almost all at the same time:
 1. Request #1 is accepted, and your rate limit starts.
 2. Requests #2-10 are accepted in almost the same second.
@@ -65,6 +67,26 @@ rate limit yourself.
 Because of these lines, ```if (data) --num``` and ```if (num == 0) console.timeEnd('api')```, you can tell if all your requests went through.
 
 # Spread
+
+To initialize a spread rate limiter, initialize Kindred through the [standard way](https://github.com/ChauTNguyen/kindred-api/wiki/Initialization), but add 'spread: true' to the config object.
+
+```javascript
+var KindredAPI = require('kindred-api')
+
+var RIOT_API_KEY = 'whatever'
+var REGIONS = KindredAPI.REGIONS
+var LIMITS = KindredAPI.LIMITS
+var CACHE_TYPES = KindredAPI.CACHE_TYPES
+
+var k = new KindredAPI.Kindred({
+  key: RIOT_API_KEY,
+  defaultRegion: REGIONS.NORTH_AMERICA,
+  debug: true,
+  limits: LIMITS.DEV,
+  spread: true,
+  cacheOptions: CACHE_TYPES[0]
+})
+```
 
 Since spreading out requests naturally mean requests fill up the window more tightly, the execution time should be longer. Right now, I spread the requests by basically adding a rate limiter per 1~s (it's not actually 1s).
 
