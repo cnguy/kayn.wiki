@@ -57,5 +57,7 @@ k.Champion.by.id(4, KindredAPI.print)
 k.Champion.get({ id: 67 }, KindredAPI.print)
 k.Champion.get({ championId: 67 }, KindredAPI.print)
 k.Champion.get({ championId: 67 }).then(data => console.log(data))
-k.Champion.get({ championId: 67, region: 'kr' }, KindredAPI.print)
+
+const region = REGIONS.KOREA
+k.Champion.get({ championId: 67, region }, KindredAPI.print)
 ```
