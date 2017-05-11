@@ -89,7 +89,7 @@ var k = new KindredAPI.Kindred({
 
 Since spreading out requests naturally mean requests fill up the window more tightly, the execution time should be longer. Right now, I spread the requests by basically adding a rate limiter per 1~s (it's not actually 1s).
 
-So basically, the number of requests you can make per 10 seconds will be divided by 10.
+So basically, the number of requests you can make per second will be divided by 10.
 
 So if you are using a DEV key, you'll make 1 request at almost a rate of 1s.
 If you are using a PROD key, you'll make 50 requests at almost a rate of 1s.
