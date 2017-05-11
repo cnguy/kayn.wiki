@@ -54,6 +54,7 @@ k.Champion.by.id(4, KindredAPI.print)
 * Namespaced Functions: *Champion.getChampion, Champion.get*
 
 ```javascript
+k.Champion.get({ id: 67 }, KindredAPI.print)
 k.Champion.get({ championId: 67 }, KindredAPI.print)
 k.Champion.get({ championId: 67 }).then(data => console.log(data))
 k.Champion.get({ championId: 67, region: 'kr' }, KindredAPI.print)
