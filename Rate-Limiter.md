@@ -19,7 +19,6 @@ So for example, with a rate limit of 10r/10s, say you want to send 35 requests a
 
 7. Rate limit now lifted, and the Requests #31-35 are processed in like 1 second and we're done.
 
-
 Which should net us an execution time of around 30000ms + code execution in ms.
 
 You can test out the rate limiter (and see that it supports simultaneous requests to multiple regions) with the following code:
