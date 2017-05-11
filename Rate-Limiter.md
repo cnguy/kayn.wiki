@@ -94,4 +94,4 @@ This should output something like ```api: 15779.552ms```, unlike in the Burst ex
 
 Note, if you sent the maximum number of requests (20 instead of 15), you would be at around ```api: 19500ms``` naturally.
 
-The next burst example should output something like ```api: 109209.904ms```. There's an extra 9 seconds here, but I'm pretty sure this is because of code execution time and faulty math. Nonetheless, it is still spread.
+The next burst example should output something like ```api: 109209.904ms```. There's an extra 9 seconds here, but I'm pretty sure this is because of code execution time and faulty math. Nonetheless, the requests are still spread out.
