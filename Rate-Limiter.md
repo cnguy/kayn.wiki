@@ -68,7 +68,7 @@ Because of these lines, ```if (data) --num``` and ```if (num == 0) console.timeE
 
 # Spread
 
-To initialize a spread rate limiter, initialize Kindred through the [standard way](https://github.com/ChauTNguyen/kindred-api/wiki/Initialization), but add 'spread: true' to the config object.
+To initialize a spread rate limiter, initialize Kindred through the [standard way](https://github.com/ChauTNguyen/kindred-api/wiki/Initialization), but add ```spread: true``` to the config object.
 
 ```javascript
 var KindredAPI = require('kindred-api')
@@ -83,7 +83,7 @@ var k = new KindredAPI.Kindred({
   defaultRegion: REGIONS.NORTH_AMERICA,
   debug: true,
   limits: LIMITS.DEV,
-  spread: true,
+  spread: true, // this!
   cacheOptions: CACHE_TYPES[0]
 })
 ```
