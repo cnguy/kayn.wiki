@@ -114,6 +114,6 @@ for (var i = 0; i < 15; ++i) {
 ```
 This should output something like ```api: 15779.552ms```, unlike in the Burst example where it is ```11820.972ms```. The final 5 requests were spread over the last extra 3-4 seconds.
 
-Note, if you sent the maximum number of requests (20 instead of 15), you would be at around ```api: 19500ms``` naturally.
+Note, if you sent the maximum number of requests (20 instead of 15), you would be at around ```api: 20000ms``` naturally.
 
 The next burst example should output something like ```api: 109209.904ms```. There's an extra 9 seconds here, but I'm pretty sure this is because of code execution time and faulty math. Nonetheless, the requests are still spread out.
