@@ -19,9 +19,10 @@ k.ChampionMastery.all({ accId: 47776491 }, KindredAPI.print)
 
 k.ChampionMastery.all({ id: 20026563 }, KindredAPI.print)
 
-k.ChampionMastery.all({ name: 'Contractz' })
-                 .then(data => console.log(data))
-                 .catch(error => console.error(error))
+k.ChampionMastery
+ .all({ name: 'Contractz' })
+ .then(data => console.log(data))
+ .catch(error => console.error(error))
 ```
 
 # Get a champion mastery by player ID and champion ID.
