@@ -5,6 +5,7 @@
 * [Caching][caching]
 * [Changelog][changelog]
 * [Tests][tests]
+* [Benchmarks & Other Libraries][benchmarks]
 
 [home]: https://github.com/ChauTNguyen/kindred-api/wiki
 [initialization]: https://github.com/ChauTNguyen/kindred-api/wiki/Initialization
@@ -12,6 +13,7 @@
 [caching]: https://github.com/ChauTNguyen/kindred-api/wiki/Caching
 [tests]: https://github.com/ChauTNguyen/kindred-api/wiki/Tests
 [changelog]: https://github.com/ChauTNguyen/kindred-api/blob/master/CHANGELOG.md
+[benchmarks]: https://github.com/ChauTNguyen/kindred-api/wiki/Benchmarks
 
 ## Endpoints
 * [CHAMPION-MASTERY-V3][champion-mastery-v3]
