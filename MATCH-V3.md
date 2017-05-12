@@ -149,4 +149,11 @@ k.Match.Timeline.by.id(2478544123, KindredAPI.print)
 
 ```javascript
 k.Match.timeline({ id: 2478544123 }, KindredAPI.print)
+
+const config = {
+    id: 2711264368,
+    region: REGIONS.KOREA
+}
+
+k.Match.timeline(config, KindredAPI.print)
 ```
