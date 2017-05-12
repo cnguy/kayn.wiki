@@ -1,8 +1,5 @@
 [docs](https://developer.riotgames.com/api-methods/#tournament-v3)
 
-Note that this section has two different namespaces (Match and Matchlist).
-`id` parameter still refers to summonerId (not accountId).
-
 * [Returns the tournament code DTO associated with a tournament code string.](#returns-the-tournament-code-dto-associated-with-a-tournament-code-string)
 * [Gets a list of lobby events by tournament code.](#gets-a-list-of-lobby-events-by-tournament-code)
 
