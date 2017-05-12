@@ -13,7 +13,14 @@ Because Status only has 1 endpoint, I decided to make `get` work if you just pas
 * Namespaced Functions: *Status.getShardStatus, Status.getStatus, Status.get*
 
 ```javascript
-k.Status.get().then(data => console.log(data))
+k.Status.get()
+        .then(data => console.log(data))
+        .catch(error => console.error(error))
+
+k.Status
+ .get(REGIONS.KOREA)
+ .then(data => console.log(data))
+ .catch(error => console.error(error))
 ```
 
 ### Object Param + Callback
@@ -21,5 +28,11 @@ k.Status.get().then(data => console.log(data))
 * Namespaced Functions: *Status.getShardStatus, Status.getStatus, Status.get*
 
 ```javascript
-k.Status.get().then(data => console.log(data))
+const config = {
+    region: REGIONS.KOREA
+}
+k.Status
+ .get(config)
+ .then(data => console.log(data))
+ .catch(error => console.error(error))
 ```
