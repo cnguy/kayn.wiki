@@ -8,15 +8,10 @@
 
 ### Standard Params
 
-* 
-* 
-
-```javascript
-
-```
+N/A
 
 ### Object Param + Callback
-* getCurrentGame({ region = this.defaultRegion, accountId/accId (int), id/summonerId/playerId (int), name (str) }, cb)
+* getCurrentGame({ region, accountId/accId (int), id/summonerId/playerId (int), name (str) }, cb)
 * Namespaced Functions: *CurrentGame.getCurrentGame, CurrentGame.get*
 
 ```javascript
@@ -35,9 +30,10 @@ k.CurrentGame.get({ id: 32932398 }, KindredAPI.print)
 ```javascript
 k.FeaturedGames.list(REGIONS.KOREA, KindredAPI.print)
 
-k.FeaturedGames.list()
-               .then(data => console.log(data))
-               .catch(error => console.error(error))
+k.FeaturedGames
+ .list()
+ .then(data => console.log(data))
+ .catch(error => console.error(error))
 ```
 
 ### Object Param + Callback
@@ -45,9 +41,10 @@ k.FeaturedGames.list()
 * Namespaced Functions: *FeaturedGames.getFeaturedGames, FeaturedGames.get*
 
 ```javascript
-k.FeaturedGames.get()
-               .then(data => console.log(data))
-               .catch(error => console.error(error))
+k.FeaturedGames
+ .get()
+ .then(data => console.log(data))
+ .catch(error => console.error(error))
 
 k.FeaturedGames.get({ region: 'na' }, KindredAPI.print)
 ```
