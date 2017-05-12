@@ -11,7 +11,7 @@
 N/A
 
 ### Object Param + Callback
-* getChampMasteries({ region = this.defaultRegion, accountId/accId (int), id/summonerId/playerId (int), name (string), cb)
+* getChampMasteries({ region, accountId/accId (int), id/summonerId/playerId (int), name (string), cb)
 * Namespaced Functions: *ChampionMastery.getChampionMasteries, ChampionMastery.getAll, ChampionMastery.all, Summoner.getChampionMasteries, Summoner.championMasteries*
 
 ```javascript
@@ -32,7 +32,7 @@ k.ChampionMastery
 N/A
 
 ### Object Param + Callback
-* getChampMastery({ region = this.defaultRegion, playerId (int), championId (int), options (object) }, cb)
+* getChampMastery({ region, playerId (int), championId (int), options (object) }, cb)
 * Namespaced Functions: *ChampionMastery.getChampionMastery, ChampionMastery.get*
 
 ```javascript
@@ -56,7 +56,7 @@ k.ChampionMastery
 N/A
 
 ### Object Param + Callback
-* getTotalChampMasteryScore({ region = this.defaultRegion, accountId/accId (int), id/summonerId/playerId (int), name (string) }, cb)
+* getTotalChampMasteryScore({ region, accountId/accId (int), id/summonerId/playerId (int), name (string) }, cb)
 * Namespaced Functions: Namespaced Functions: *ChampionMastery.getTotalChampMasteryScore, ChampionMastery.getTotalScore, ChampionMastery.totalScore, ChampionMastery.total, ChampionMastery.score, Summoner.getTotalChampionMasteryScore, Summoner.totalChampionMasteryScore*
 
 ```javascript
