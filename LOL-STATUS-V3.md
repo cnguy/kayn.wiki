@@ -22,6 +22,7 @@ k.Status
  .then(data => console.log(data))
  .catch(error => console.error(error))
 
+k.Status.get(REGIONS.EUROPE_WEST, KindredAPI.print)
 k.Status.get(KindredAPI.print)
 ```
 
