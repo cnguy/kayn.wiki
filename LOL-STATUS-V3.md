@@ -21,6 +21,8 @@ k.Status
  .get(REGIONS.KOREA)
  .then(data => console.log(data))
  .catch(error => console.error(error))
+
+k.Status.get(KindredAPI.print)
 ```
 
 ### Object Param + Callback
@@ -36,4 +38,6 @@ k.Status
  .get(config)
  .then(data => console.log(data))
  .catch(error => console.error(error))
+
+k.Status.get(KindredAPI.print)
 ```
