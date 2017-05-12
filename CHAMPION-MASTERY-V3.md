@@ -2,7 +2,7 @@
 
 * [Get all champion mastery entries sorted by number of champion points descending.](#get-all-champion-mastery-entries-sorted-by-number-of-champion-points-descending)
 * [Get a champion mastery by player ID and champion ID.](#get-a-champion-mastery-by-player-id-and-champion-id)
-* [Get a player's total champion mastery score, which is the sum of individual champion mastery levels.](#get-a-player's-total-champion-mastery-score-which-is-the-sum-of-individual-champion-mastery-levels)
+* [Get the total champion mastery score of a player, which is the sum of individual champion mastery levels.](#get-the-total-champion-mastery-score-of-a-player-which-is-the-sum-of-individual-champion-mastery-levels)
 
 # Get all champion mastery entries sorted by number of champion points descending.
 **/lol/champion-mastery/v3/champion-masteries/by-summoner/{summonerId}**
@@ -49,7 +49,7 @@ k.ChampionMastery
  .catch(error => console.error(error))
 ```
 
-# Get a player's total champion mastery score, which is the sum of individual champion mastery levels.
+# Get the total champion mastery score of a player, which is the sum of individual champion mastery levels.
 **/lol/champion-mastery/v3/scores/by-summoner/{summonerId}**
 
 ### Standard Params
