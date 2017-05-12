@@ -5,8 +5,8 @@ Note that this section has two different namespaces (Match and Matchlist).
 
 * [Get match by match ID.](#get-match-by-match-id)
 * [Get matchlist for ranked games played on given account ID and platform ID and filtered using given filter parameters, if any.](#get-matchlist-for-ranked-games-played-on-given-account-id-and-platform-id-and-filtered-using-given-filter-parameters)
-* [Get matchlist for last 20 matches played on given account ID and platform ID.](#get-mastery-pages-for-a-given-summoner-id)
-* [Get match timeline by match ID.](#get-mastery-pages-for-a-given-summoner-id)
+* [Get matchlist for last 20 matches played on given account ID and platform ID.](#get-matchlist-for-last-20-matches-played-on-given-account-id-and-platform-id)
+* [Get match timeline by match ID.](#get-match-timeline-by-match-id)
 
 # Get match by match ID.
 **/lol/match/v3/matches/{matchId}**
@@ -94,15 +94,59 @@ const config = {
 k.Matchlist.get(config, KindredAPI.print)
 ```
 
-3. **/lol/match/v3/matchlists/by-account/{accountId}/recent**
-    * Get recent matchlist for given account Id and platform Id.
-    * getRecentMatchlist({ region, accountId/accId (int), id/summonerId/playerId (int), name (str) }, cb)
-    * Namespaced Functions: *Matchlist.getRecentMatchlist, Matchlist.recent, Summoner.getMatchHistory, Summoner.matchHistory*
-    * Example 1: ```k.Matchlist.recent({ accId: 47776491 }, KindredAPI.print)```
-    * Example 2: ```k.Matchlist.recent({ id: 32932398 }, KindredAPI.print)``` // by summonerId
-    * Example 3: ```k.Matchlist.recent({ name: 'Contractz' }, KindredAPI.print)```
-4. **/lol/match/v3/timelines/by-match/{matchId}**
-    * Get match timeline by match Id.
-    * getMatchTimeline({ region, id/matchId (int) }, cb) 
-    * Namespaced Functions: *Match.getMatchTimeline, Match.getTimeline, Match.timeline*
-    * Example 1: ```k.Match.timeline({ id: 2478544123 }, KindredAPI.print)```
+# Get matchlist for last 20 matches played on given account ID and platform ID.
+**/lol/match/v3/matchlists/by-account/{accountId}/recent**
+
+### Standard Params
+
+N/A
+
+### Object Param + Callback
+* getRecentMatchlist({ region, accountId/accId (int), id/summonerId/playerId (int), name (str) }, cb)
+* Namespaced Functions: *Matchlist.getRecentMatchlist, Matchlist.recent, Summoner.getMatchHistory, Summoner.matchHistory*
+
+```javascript
+k.Matchlist.recent({ accId: 47776491 }, KindredAPI.print)
+k.Matchlist.recent({ id: 32932398 }, KindredAPI.print)
+k.Matchlist.recent({ name: 'Contractz' }, KindredAPI.print)
+
+const config = {
+    name: 'SKT T1 Peanut',
+    region: REGIONS.KOREA
+}
+
+k.Summoner
+ .matchHistory(config)
+ .then(data => console.log(data))
+ .catch(error => console.error(error))
+```
+
+# Get match timeline by match ID.
+**/lol/match/v3/timelines/by-match/{matchId}**
+
+### Standard Params
+
+* getMatchTimelineById(id, [region], [cb])
+* Namespaced Functions: *Match.Timeline.by.id*
+
+```javascript
+k.Match.Timeline
+ .by.id(2478544123)
+ .then(data => console.log(data))
+ .catch(error => console.error(error))
+
+k.Match.Timeline
+ .by.id(2711264368, REGIONS.KOREA)
+ .then(data => console.log(data))
+ .catch(error => console.error(error))
+
+k.Match.Timeline.by.id(2478544123, KindredAPI.print)
+```
+
+### Object Param + Callback
+* getMatchTimeline({ region, id/matchId (int) }, cb) 
+* Namespaced Functions: *Match.getMatchTimeline, Match.getTimeline, Match.timeline*
+
+```javascript
+k.Match.timeline({ id: 2478544123 }, KindredAPI.print)
+```
