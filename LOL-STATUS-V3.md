@@ -31,6 +31,7 @@ k.Status
 const config = {
     region: REGIONS.KOREA
 }
+
 k.Status
  .get(config)
  .then(data => console.log(data))
