@@ -42,7 +42,8 @@ const config = {
 
 k.ChampionMastery.get(config, KindredAPI.print)
 
-k.ChampionMastery.get(config)
+k.ChampionMastery
+ .get(config)
  .then(data => console.log(data))
  .catch(error => console.error(error))
 ```
@@ -66,7 +67,8 @@ const config = {
     name: 'sktt1peanut'
 }
 
-k.ChampionMastery.totalScore(config)
+k.ChampionMastery
+ .totalScore(config)
  .then(data => console.log(data))
  .catch(error => console.error(error))
 ```
