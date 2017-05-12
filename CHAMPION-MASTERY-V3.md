@@ -24,14 +24,49 @@ k.ChampionMastery.all({ name: 'Contractz' })
                  .catch(error => console.error(error))
 ```
 
-2. **/lol/champion-mastery/v3/champion-masteries/by-summoner/{summonerId}/by-champion/{championId}**
-    * Get a champion mastery by player id and champion id.(RPC)
-    * getChampMastery({ region = this.defaultRegion, playerId (int), championId (int), options (object) }, cb)
-    * Namespaced Functions: *ChampionMastery.getChampionMastery, ChampionMastery.get*
-    * Example 1: ```k.ChampionMastery.get({ playerId: 20026563, championId: 203 }, KindredAPI.print)```
-    * Example 2: ```k.ChampionMastery.get({ playerId: 20026563, championId: 203 }).then(data => console.log(data))```
-3. **/lol/champion-mastery/v3/scores/by-summoner/{summonerId}**
-    * Get a player's total champion mastery score, which is sum of individual champion mastery levels (RPC)
-    * getTotalChampMasteryScore({ region = this.defaultRegion, accountId/accId (int), id/summonerId/playerId (int), name (string), options (object) }, cb)
-    * Namespaced Functions: *ChampionMastery.getTotalChampMasteryScore, ChampionMastery.getTotalScore, ChampionMastery.totalScore, ChampionMastery.total, ChampionMastery.score, Summoner.getTotalChampionMasteryScore, Summoner.totalChampionMasteryScore*
-    * Example 1: ```k.ChampionMastery.score({ id: 20026563 }, KindredAPI.print)```
+# Get a champion mastery by player ID and champion ID.
+**/lol/champion-mastery/v3/champion-masteries/by-summoner/{summonerId}/by-champion/{championId}**
+
+### Standard Params
+N/A
+
+### Object Param + Callback
+* getChampMastery({ region = this.defaultRegion, playerId (int), championId (int), options (object) }, cb)
+* Namespaced Functions: *ChampionMastery.getChampionMastery, ChampionMastery.get*
+
+```javascript
+const config = {
+    playerId: 20026563,
+    championId: 203
+}
+
+k.ChampionMastery.get(config, KindredAPI.print)
+
+k.ChampionMastery.get(config)
+ .then(data => console.log(data))
+ .catch(error => console.error(error))
+```
+
+# Get a player's total champion mastery score, which is the sum of individual champion mastery levels.
+**/lol/champion-mastery/v3/scores/by-summoner/{summonerId}**
+
+### Standard Params
+N/A
+
+### Object Param + Callback
+* getTotalChampMasteryScore({ region = this.defaultRegion, accountId/accId (int), id/summonerId/playerId (int), name (string) }, cb)
+* Namespaced Functions: Namespaced Functions: *ChampionMastery.getTotalChampMasteryScore, ChampionMastery.getTotalScore, ChampionMastery.totalScore, ChampionMastery.total, ChampionMastery.score, Summoner.getTotalChampionMasteryScore, Summoner.totalChampionMasteryScore*
+
+```javascript
+k.ChampionMastery.score({ id: 20026563 }, KindredAPI.print)
+k.Summoner.totalChampionMasteryScore({ id: 20026563 }, KindredAPI.print)
+
+const config = {
+    region: REGIONS.KOREA,
+    name: 'sktt1peanut'
+}
+
+k.ChampionMastery.totalScore(config)
+ .then(data => console.log(data))
+ .catch(error => console.error(error))
+```
