@@ -2,7 +2,7 @@
 
 * [Get League of Legends status for the given shard.](#get-league-of-legends-status-for-the-given-shard)
 
-Because Status only has 1 endpoint, I decided to make get work if you just pass in a REGION as well.
+Because Status only has 1 endpoint, I decided to make `get` work if you just pass in a REGION as well.
 
 # Get League of Legends status for the given shard.
 **/lol/status/v3/shard-data**
