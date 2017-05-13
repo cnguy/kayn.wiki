@@ -29,7 +29,7 @@ Check out [SUMMONER-V3](https://github.com/ChauTNguyen/kindred-api/wiki/SUMMONER
 # Core Features
 * All standard endpoints covered but tournament endpoints.
 * Supports both **callbacks** and **promises**.
-* Burst/Spread rate limiter that is **enforced per region** and **follows retry headers**.
+* **Burst/Spread** rate limiter that is **enforced per region** and **follows retry headers**.
     * Retries on 429 and >= 500. (Doesn't retry on 404)
 * Built-in **parameter checks** so you can hopefully refer to documentation less! :)
 * Built-in **caching** (in-memory and Redis).
