@@ -255,7 +255,7 @@ k.Static.Champion
 
 # Known Issues
 
-## Burst rate limiter would not work well for production.
+## [~~Burst rate limiter would not work well for production.~~](https://github.com/ChauTNguyen/kindred-api/wiki/Rate-Limiter#spread)
 
 Good explanation by Matviy##4429 in #RiotAPIDevCommunity
 
