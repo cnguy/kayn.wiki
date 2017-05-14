@@ -15,8 +15,9 @@
 * Default queue: `RANKED_SOLO_5x5`
 
 ```javascript
+var QS = KindredAPI.QUEUE_STRINGS
 k.Challenger.list(KindredAPI.print)
-k.Challenger.list('RANKED_FLEX_SR', KindredAPI.print)
+k.Challenger.list(QS.RANKED_FLEX_5x5, KindredAPI.print)
 
 k.Challenger.list('RANKED_FLEX_SR')
             .then(data => console.log(data))
