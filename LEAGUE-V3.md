@@ -41,7 +41,7 @@ k.League.challengers({ queue: 'RANKED_FLEX_5x5' }, KindredAPI.print)
 
 2. **/lol/league/v3/leagues/by-summoner/{summonerId}**
     * Get leagues in all queues for a given summoner ID.
-    * getLeagues({ region, accountId/accId (int), id/summonerId/player/Id (int), name (str) }, cb)
+    * getLeagues({ region, accountId/accId (int), id/summonerId/playerId (int), name (str) }, cb)
     * Namespaced Functions: *League.getLeagues, League.leagues, League.get*
     * Example 3: ```k.League.get({ id: 20026563 }, KindredAPI.print)```
     * Example 4: ```k.League.get({ name: 'Contractz' }, KindredAPI.print)```
