@@ -54,7 +54,7 @@ k.League.challengers({ queue: 'RANKED_FLEX_5x5' }, KindredAPI.print)
 N/A
 
 ### Object Param + Callback
-* getLeagues({ region, accountId/accId (int), id/summonerId/player/Id (int), name (str) }, cb)
+* getLeagues({ region, accountId/accId (int), id/summonerId/playerId (int), name (str) }, cb)
 * Namespaced Functions: *League.getLeagues, League.leagues, League.get*
 
 ```javascript
