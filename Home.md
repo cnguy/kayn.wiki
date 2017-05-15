@@ -41,10 +41,10 @@ and pass in things really cleanly instead of worrying about the order of paramet
 
 These functions take in an optional `region` and an optional `options` parameter (whenever possible) WITHIN the same first parameter. Most of the time, when they're called, they look like this:
 
-* [Object + Callback Functions](#object-callback-functions)
+* [Object + Callback Functions](#object-and-callback-functions)
 * [Standard Functions](#standard-functions)
 
-## Object + Callback Functions
+## Object and Callback Functions
 ```javascript
 const config = {
     id: 6323,
