@@ -13,7 +13,7 @@ const endpointCacheTimers = {
   STATIC: cacheTimers.MONTH,
   STATUS: cacheTimers.NONE,
   MATCH: cacheTimers.MONTH,
-  MATCHLIST: cacheTimers.ONE_HOUR,
+  MATCHLIST: cacheTimers.ONE_HOUR, // MATCH_LIST still works for backwards-compatibility
   RUNES_MASTERIES: cacheTimers.WEEK,
   SPECTATOR: cacheTimers.NONE,
   STATS: cacheTimers.HOUR,
@@ -48,7 +48,7 @@ var k = new KindredAPI.Kindred({
     STATIC: TIME_CONSTANTS.MONTH,
     STATUS: whatever,
     MATCH: whatever,
-    MATCHLIST: whatever,
+    MATCHLIST: whatever, // MATCH_LIST still works for backwards-compatibility
     RUNES_MASTERIES: whatever,
     STATS: whatever,
     SUMMONER: TIME_CONSTANTS.DAY
