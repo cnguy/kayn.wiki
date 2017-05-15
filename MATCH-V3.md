@@ -1,7 +1,6 @@
 [docs](https://developer.riotgames.com/api-methods/#match-v3/)
 
 Note that this section has two different namespaces (Match and Matchlist).
-`id` parameter still refers to summonerId (not accountId).
 
 * [Get match by match ID.](#get-match-by-match-id)
 * [Get matchlist for ranked games played on given account ID and platform ID and filtered using given filter parameters, if any.](#get-matchlist-for-ranked-games-played-on-given-account-id-and-platform-id-and-filtered-using-given-filter-parameters)
