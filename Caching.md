@@ -48,7 +48,7 @@ var k = new KindredAPI.Kindred({
     STATIC: TIME_CONSTANTS.MONTH,
     STATUS: whatever,
     MATCH: whatever,
-    MATCH_LIST: whatever,
+    MATCHLIST: whatever,
     RUNES_MASTERIES: whatever,
     STATS: whatever,
     SUMMONER: TIME_CONSTANTS.DAY
