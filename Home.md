@@ -41,10 +41,10 @@ and pass in things really cleanly instead of worrying about the order of paramet
 
 These functions take in an optional `region` and an optional `options` parameter (whenever possible) WITHIN the same first parameter. Most of the time, when they're called, they look like this:
 
-* [Object + Callback Functions](#object-and-callback-functions)
+* [Object + Callback Functions](#object-callback-functions)
 * [Standard Functions](#standard-functions)
 
-## Object and Callback Functions
+## Object + Callback Functions
 ```javascript
 const config = {
     id: 6323,
@@ -148,6 +148,11 @@ k.Matchlist
  .by.name('sktt1peanut', opts, REGIONS.KOREA)
  .then(data => console.log(data))
  .catch(error => console.error(error))
+
+k.Static.Champion.list({ champListData: 'all' }, KindredAPI.print)
+k.Static.Champion.list(KindredAPI.print)
+k.Static.Champion.list(REGIONS.KOREA, KindredAPI.print)
+k.Static.Champion.list({ champListData: 'all' }, REGIONS.KOREA, KindredAPI.print)
 
 // Notice how parameters are somewhat flexible! This is the case for all functions.
 ```
