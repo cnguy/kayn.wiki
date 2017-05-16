@@ -24,9 +24,8 @@ var k = new KindredAPI.Kindred({
   key: RIOT_API_KEY,
   defaultRegion: REGIONS.NORTH_AMERICA,
   debug: true, // shows status code, urls, and relevant headers
-  limits: [ [10, 10], [500, 600] ], // dev key
-  // 10 requests per 10 seconds, 500 requests per 10 minutes
-  // You can just pass in LIMITS.DEV, LIMITS.PROD, 'dev', or 'prod' instead though.
+  limits: LIMITS.PROD, // LIMITS.DEV for DEV :p
+  // [[500, 10], [30000, 600]
   cacheOptions: CACHE_TYPES[0], // in memory,
   spread: true // put this if you want spread. Refer to `Rate Limiter` to kinda get a general overview of it.
   // refer to `Caching` section to see how to pass in your own timers
