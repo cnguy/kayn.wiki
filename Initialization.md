@@ -27,7 +27,9 @@ var k = new KindredAPI.Kindred({
   limits: LIMITS.PROD, // LIMITS.DEV for DEV :p
   // [[500, 10], [30000, 600]]
   cacheOptions: CACHE_TYPES[0], // in memory,
-  spread: true // put this if you want spread. Refer to `Rate Limiter` to kinda get a general overview of it.
+  spread: true,
+  // put this if you want spread. Refer to `Rate Limiter` to kinda get a general overview of it.
+  cacheTTL: {}
   // refer to `Caching` section to see how to pass in your own timers
 })
 
