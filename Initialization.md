@@ -27,7 +27,7 @@ var k = new KindredAPI.Kindred({
   limits: [ [10, 10], [500, 600] ], // dev key
   // 10 requests per 10 seconds, 500 requests per 10 minutes
   // You can just pass in LIMITS.DEV, LIMITS.PROD, 'dev', or 'prod' instead though.
-  cacheOptions: CACHE_TYPES[0] // in memory,
+  cacheOptions: CACHE_TYPES[0], // in memory,
   spread: true // put this if you want spread. Refer to `Rate Limiter` to kinda get a general overview of it.
   // refer to `Caching` section to see how to pass in your own timers
 })
