@@ -14,6 +14,10 @@ const endpointCacheTimers = {
   STATUS: cacheTimers.NONE,
   MATCH: cacheTimers.MONTH,
   MATCHLIST: cacheTimers.HOUR,
+  /*
+    Match and Matchlist uses the same endpoints in the v3 API,
+    but should still be cached much differently and so I still provide this option.
+  */
   RUNES_MASTERIES: cacheTimers.WEEK,
   SPECTATOR: cacheTimers.NONE,
   STATS: cacheTimers.HOUR,
@@ -22,8 +26,6 @@ const endpointCacheTimers = {
   TOURNAMENT: cacheTimers.HOUR // TODO: ??
 }
 ```
-
-Note: Match and Matchlist uses the same endpoints in the v3 API, but should still be cached much differently and so I still provide this option.
 
 If you pass in cacheOptions, but not how long you want each type of request
 to be cached (cacheTTL object), then by default you'll use the above timers.
