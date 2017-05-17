@@ -52,7 +52,7 @@ var k = new KindredAPI.Kindred({
     STATIC: TIME_CONSTANTS.MONTH,
     STATUS: whatever,
     MATCH: whatever,
-    MATCHLIST: whatever, // MATCH_LIST still works for backwards-compatibility
+    MATCHLIST: whatever,
     RUNES_MASTERIES: whatever,
     STATS: whatever,
     SUMMONER: TIME_CONSTANTS.DAY
