@@ -30,19 +30,23 @@ To get started, run one of the following!
 * Designed to be simple but convenient. For example, you can call an exclusively by-id endpoint (such as grabbing the runes of a player) **with just the summoner name**.
 
 # How the Methods Work
+* [Object + Callback Functions](#object-callback-functions)
+* [Standard Functions](#standard-functions)
+
 All `list` and `by.xxx` functions will have standard parameters.
 
 **Any other method** will always take in an object as the first parameter, and an optional callback as the second.
 
 These methods can work with different type of parameters (id (summoner!!!), name, accountId) when applicable.
 
+However, if these methods only take one type of parameter such as getMatch or they don't really need any parameters at all (besides optional region), then the ```get``` method will be overloaded to accept parameters like the standard functions.
+
+For example, Match.get, and Status.get.
+
 What I specifically like about the functions that take object parameters is that you can declare config objects
 and pass in things really cleanly instead of worrying about the order of parameters in standard function.
 
 These functions take in an optional `region` and an optional `options` parameter (whenever possible) WITHIN the same first parameter. Most of the time, when they're called, they look like this:
-
-* [Object + Callback Functions](#object-callback-functions)
-* [Standard Functions](#standard-functions)
 
 ## Object + Callback Functions
 ```javascript
@@ -153,6 +157,14 @@ k.Static.Champion.list({ champListData: 'all' }, KindredAPI.print)
 k.Static.Champion.list(KindredAPI.print)
 k.Static.Champion.list(REGIONS.KOREA, KindredAPI.print)
 k.Static.Champion.list({ champListData: 'all' }, REGIONS.KOREA, KindredAPI.print)
+
+// Exceptions
+k.Match
+ .get(2501758619)
+ .then(data => console.log(data))
+ .catch(error => console.error(error))
+
+k.Status.get(KindredAPI.print)
 
 // Notice how parameters are somewhat flexible! This is the case for all functions.
 ```
