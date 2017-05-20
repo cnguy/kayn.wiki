@@ -50,6 +50,18 @@ These functions take in an optional `region` and an optional `options` parameter
 
 ## Object + Callback Functions
 ```javascript
+const id = 32932398 // summonerId
+const name = 'Contractz'
+const accId = 47776491
+
+k.Matchlist.get({ id }, KindredAPI.print)
+k.Matchlist.get({ name }, KindredAPI.print)
+k.Matchlist.get({ accId }, KindredAPI.print)
+
+k.Summoner.get({ id }, KindredAPI.print)
+k.Summoner.get({ name }, KindredAPI.print)
+k.Summoner.get({ accId }, KindredAPI.print)
+
 const config = {
     id: 6323,
     region: REGIONS.NORTH_AMERICA,
@@ -111,18 +123,6 @@ const rakanConfig = {
 k.Static.champion(rakanConfig)
         .then(data => console.log(data))
         .catch(err => console.error(err))
-
-const id = 32932398 // summonerId
-const name = 'Contractz'
-const accId = 47776491
-
-k.Matchlist.get({ id }, KindredAPI.print)
-k.Matchlist.get({ name }, KindredAPI.print)
-k.Matchlist.get({ accId }, KindredAPI.print)
-
-k.Summoner.get({ id }, KindredAPI.print)
-k.Summoner.get({ name }, KindredAPI.print)
-k.Summoner.get({ accId }, KindredAPI.print)
 
 // As you can see in the above, all functions that aren't named `list` or `by-id`
 // will take in an object parameter as the first parameter ALWAYS.
