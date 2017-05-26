@@ -16,14 +16,6 @@ Because Status only has 1 endpoint, I decided to make `get` work if you just pas
 k.Status.get()
         .then(data => console.log(data))
         .catch(error => console.error(error))
-
-k.Status
- .get(REGIONS.KOREA)
- .then(data => console.log(data))
- .catch(error => console.error(error))
-
-k.Status.get(REGIONS.EUROPE_WEST, KindredAPI.print)
-k.Status.get(KindredAPI.print)
 ```
 
 ### Object Param + Callback
