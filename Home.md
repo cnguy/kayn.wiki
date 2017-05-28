@@ -1,11 +1,11 @@
 # Kindred
-Node.js League of Legends v3 API wrapper with built-in rate-limiting (enforced per region, burst/spread, follows retry headers), caching (in-memory, Redis), automatic retries, and parameter checking on top of [Riot's League of Legends API](http://www.developer.riotgames.com).
+[![NPM](https://nodei.co/npm/kindred-api.png)](https://nodei.co/npm/kindred-api/)
 
-To get started, run one of the following!
-```
-1) yarn add kindred-api
-2) npm install --save kindred-api
-```
+[![Build Status](https://travis-ci.org/ChauTNguyen/kindred-api.svg?branch=master)](https://travis-ci.org/ChauTNguyen/kindred-api)
+[![codecov](https://codecov.io/gh/ChauTNguyen/kindred-api/branch/master/graph/badge.svg)](https://codecov.io/gh/ChauTNguyen/kindred-api)
+[![dependencies Status](https://david-dm.org/chautnguyen/kindred-api/status.svg)](https://david-dm.org/chautnguyen/kindred-api)
+
+Node.js League of Legends v3 API wrapper with built-in rate-limiting (enforced per region, burst/spread, follows retry headers), caching (in-memory, Redis), automatic retries, and parameter checking on top of [Riot's League of Legends API](http://www.developer.riotgames.com).
 
 ### Treat my [versioning](https://github.com/ChauTNguyen/kindred-api/blob/master/CHANGELOG.md) as 0.x.y!
 
@@ -30,16 +30,14 @@ To get started, run one of the following!
 * Designed to be simple but convenient. For example, you can call an exclusively by-id endpoint (such as grabbing the runes of a player) **with just the summoner name**.
 
 # How the Methods Work
-* [Object + Callback Functions](#object-callback-functions)
+* [Object + Callback Functions](#object-and-callback-functions)
 * [Standard Functions](#standard-functions)
 
 All `list` and `by.xxx` functions will have standard parameters.
 
 **Any other method** will always take in an object as the first parameter, and an optional callback as the second.
 
-These methods can work with different type of parameters (id (summoner!!!), name, accountId) when applicable.
-
-However, if these methods only take one type of parameter such as getMatch or they don't really need any parameters at all (besides optional region), then the ```get``` method will be overloaded to accept parameters like the standard functions.
+These methods can work with different type of parameters (id, name, accountId) when applicable.
 
 For example, Match.get, and Status.get.
 
@@ -48,7 +46,7 @@ and pass in things really cleanly instead of worrying about the order of paramet
 
 These functions take in an optional `region` and an optional `options` parameter (whenever possible) WITHIN the same first parameter. Most of the time, when they're called, they look like this:
 
-## Object + Callback Functions
+## Object and Callback Functions
 ```javascript
 const id = 32932398 // summonerId
 const name = 'Contractz'
@@ -61,6 +59,8 @@ k.Matchlist.get({ accId }, KindredAPI.print)
 k.Summoner.get({ id }, KindredAPI.print)
 k.Summoner.get({ name }, KindredAPI.print)
 k.Summoner.get({ accId }, KindredAPI.print)
+
+// Want to use more regular-looking functions? Scroll to the `Standard Functions` section!
 
 const config = {
     id: 6323,
@@ -169,14 +169,6 @@ k.Static.Champion.list({ champListData: 'all' }, KindredAPI.print)
 k.Static.Champion.list(KindredAPI.print)
 k.Static.Champion.list(REGIONS.KOREA, KindredAPI.print)
 k.Static.Champion.list({ champListData: 'all' }, REGIONS.KOREA, KindredAPI.print)
-
-// Exceptions
-k.Match
- .get(2501758619)
- .then(data => console.log(data))
- .catch(error => console.error(error))
-
-k.Status.get(KindredAPI.print)
 
 // Notice how parameters are somewhat flexible! This is the case for all functions.
 ```
