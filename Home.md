@@ -1,5 +1,5 @@
 # Kindred
-[![NPM](https://nodei.co/npm/kindred-api.png)](https://nodei.co/npm/kindred-api/)
+[![NPM](https://nodei.co/npm/kindred-api.png?downloads=true&downloadRank=true&stars=true)](https://nodei.co/npm/kindred-api/)
 
 [![Build Status](https://travis-ci.org/ChauTNguyen/kindred-api.svg?branch=master)](https://travis-ci.org/ChauTNguyen/kindred-api)
 [![codecov](https://codecov.io/gh/ChauTNguyen/kindred-api/branch/master/graph/badge.svg)](https://codecov.io/gh/ChauTNguyen/kindred-api)
