@@ -130,11 +130,18 @@ k.Static.champion(rakanConfig)
 
 ## Standard Functions
 ```javascript
-// I included normal methods too though.
 const QUEUES = KindredAPI.QUEUE_TYPES
 
 k.Summoner.by.name('Contractz', KindredAPI.print)
 k.Summoner.by.id(32932398, KindredAPI.print)
+
+// The way these functions handle parameters is:
+// function(
+//  <id>|<name>|<accId>, depends on endpoint, not optional
+//  <options>, object, depends on endpoint and is optional
+//  <region>, string, optional
+//  <callback>, optional
+//)
 
 k.Summoner
  .by.account(47776491)
