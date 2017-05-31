@@ -137,10 +137,10 @@ k.Summoner.by.id(32932398, KindredAPI.print)
 
 // The way these functions handle parameters is:
 // function(
-//  <id>|<name>|<accId>, depends on endpoint, not optional
-//  <options>, object, depends on endpoint and is optional
-//  <region>, string, optional
-//  <callback>, optional
+//  <id>|<name>|<accId>, existence depends on endpoint, not optional
+//  <options>, object, existence depends on endpoint, is optional
+//  <region>, string, in every function, optional
+//  <callback>, function, in every function, optional
 //)
 
 k.Summoner
