@@ -137,8 +137,8 @@ k.Summoner.by.id(32932398, KindredAPI.print)
 
 // The way these functions handle parameters is:
 // Optimal parameters can be excluded, but it's in a left -> right order.
-// For example, not including options would mean whatever you place in there
-// will be in region.
+// For example, not including options when it's possible
+// would mean whatever you place in there will be in region.
 // function(
 //  <id>|<name>|<accId>, type varies, existence depends on endpoint, not optional
 //  <options>, object, existence depends on endpoint, optional
