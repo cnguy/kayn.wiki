@@ -24,7 +24,7 @@ var k = new KindredAPI.Kindred({
   key: RIOT_API_KEY,
   defaultRegion: REGIONS.NORTH_AMERICA,
   debug: true, // shows status code, urls, and relevant headers
-  showKey: true, // puts api key in debug urls
+  showKey: true, // puts api key in debug urls (for easy clicks :O)
   limits: LIMITS.PROD, // LIMITS.DEV for DEV :p
   // [[500, 10], [30000, 600]]
   cacheOptions: CACHE_TYPES[0], // in memory,
