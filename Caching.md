@@ -39,6 +39,7 @@ var k = new KindredAPI.Kindred({
   key: RIOT_API_KEY,
   defaultRegion: REGIONS.NORTH_AMERICA,
   debug: true, // you can see if you're retrieving from cache with lack of requests showing
+  showKey: true, // puts key in the debug urls so that you can easily open the urls in your browser
   limits: [ [10, 10], [500, 600] ],
   cacheOptions: CACHE_TYPES[0], // in-memory
   cacheTTL: {
