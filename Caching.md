@@ -61,6 +61,13 @@ var k = new KindredAPI.Kindred({
 })
 ```
 
+**You don't have to pass in every single cache timer for it to work.**
+
+eg:
+```javascript
+cacheTTL: { SUMMONER: 1000 } // valid
+```
+
 To test basic caching, run the below code:
 
 ```javascript
