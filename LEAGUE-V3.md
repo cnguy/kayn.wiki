@@ -114,6 +114,8 @@ N/A
 k.League.positions({ id: 20026563 }, KindredAPI.print)
 
 // Return ranks in specific variables.
+// WOOPS this fails for certain cases such as
+// having flex5 but not solo
 // https://github.com/ChauTNguyen/kindred-api/issues/5
 let ctzSolo, ctzFlex5, ctzFlexTT
 
