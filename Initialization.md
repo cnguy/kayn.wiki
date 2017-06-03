@@ -23,8 +23,9 @@ var CACHE_TYPES = KindredAPI.CACHE_TYPES
 var k = new KindredAPI.Kindred({
   key: RIOT_API_KEY,
   defaultRegion: REGIONS.NORTH_AMERICA,
-  debug: true, // shows status code, urls, and relevant headers
+  debug: true, // shows status code + url on request. enables showKey and showHeaders. 
   showKey: true, // puts api key in debug urls (for easy clicks :O)
+  showHeaders: true, // shows headers
   limits: LIMITS.PROD, // LIMITS.DEV for DEV :p
   // [[500, 10], [30000, 600]]
   cacheOptions: CACHE_TYPES[0], // in memory,
@@ -38,3 +39,9 @@ console.log(CACHE_TYPES)
 
 // ['in-memory-cache', 'redis']
 ```
+
+showHeaders on:
+![Imgur](http://i.imgur.com/JsamNSn.png)
+
+showHeaders off:
+![Imgur](http://i.imgur.com/w6BzkDz.png)
