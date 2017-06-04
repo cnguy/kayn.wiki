@@ -10,7 +10,8 @@ var KindredAPI = require('kindred-api')
 var RIOT_API_KEY = 'whatever'
 var REGIONS = KindredAPI.REGIONS
 var LIMITS = KindredAPI.LIMITS
-var CACHE_TYPES = KindredAPI.CACHE_TYPES
+var InMemoryCache = KindredAPI.InMemoryCache
+var RedisCache = KindredAPI.RedisCache
 
 /*
   Default region for every method call is NA,
@@ -28,10 +29,12 @@ var k = new KindredAPI.Kindred({
   showHeaders: true, // shows headers
   limits: LIMITS.PROD, // LIMITS.DEV for DEV :p
   // [[500, 10], [30000, 600]]
-  cacheOptions: CACHE_TYPES[0], // in memory,
+  cache: new InMemoryCache(),
+  // DEPRECATED // cacheOptions: CACHE_TYPES[0], // in memory,
   spread: true, // `false` for burst. Refer to `Rate Limiter` for more information.
   cacheTTL: {
     // refer to `Caching` section to see how to pass in your own timers
+    // tl;dr. dont pass in cacheTTL and you get default cache timers I set up which are pretty good
   }
 })
 
