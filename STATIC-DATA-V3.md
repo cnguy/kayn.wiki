@@ -48,6 +48,16 @@ const koreaChampListConfig = {
 k.Static.champions(koreaChampListConfig)
         .then(data => console.log(data))
         .catch(error => console.error(error))
+
+k.Static.Champion.list(function (err, data) {
+  if (err) {
+    console.error(err);
+  }
+
+  if (data) {
+    console.log(data);
+  }
+})
 ```
 
 # Retrieves champion by ID.
