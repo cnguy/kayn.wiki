@@ -74,7 +74,7 @@ k.Matchlist.by.name('Contractz', opts, KindredAPI.print)
 ```
 
 ### Object Param + Callback
-* getMatchlist({ region, accountId/accId (int), id/summonerId/playerId (int), name (str), options = { queue: QUEUES.TEAM_BUILDER_RANKED_SOLO } }, cb)
+* getMatchlist({ region, accountId/accId (int), id/summonerId/playerId (int), name (str), options (object) }, cb)
 * Namespaced Functions: *Matchlist.getMatchlist, Matchlist.get, Summoner.getMatchlist, Summoner.matchlist*
 
 ```javascript
