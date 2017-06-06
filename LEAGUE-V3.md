@@ -8,6 +8,8 @@
 # Get the challenger league for a given queue.
 **/lol/league/v3/challengerleagues/by-queue/{queue}**
 
+DEFAULT: queue = 'RANKED_SOLO_5x5'
+
 ### Standard Params
 
 * listChallengers([queue], [region], [cb])
@@ -66,6 +68,8 @@ k.League.get({ name: 'Contractz' }, KindredAPI.print)
 
 # Get the master league for a given queue.
 **/lol/league/v3/masterleagues/by-queue/{queue}**
+
+DEFAULT: queue = 'RANKED_SOLO_5x5'
 
 ### Standard Params
 
