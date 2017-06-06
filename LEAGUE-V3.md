@@ -12,7 +12,6 @@
 
 * listChallengers([queue], [region], [cb])
 * Namespaced Functions: *Challenger.list*
-* Default queue: `RANKED_SOLO_5x5`
 
 ```javascript
 var QS = KindredAPI.QUEUE_STRINGS
@@ -72,7 +71,6 @@ k.League.get({ name: 'Contractz' }, KindredAPI.print)
 
 * listMasters([queue], [region], [cb]) 
 * Namespaced Functions: *Master.list*
-* Default queue: `RANKED_SOLO_5x5`
 
 ```javascript
 k.Master.list(KindredAPI.print)
