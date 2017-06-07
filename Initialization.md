@@ -34,7 +34,7 @@ var k = new KindredAPI.Kindred({
     auto: false,
     // numberOfRetriesBeforeBreak: 3 // for this to work, make sure you have auto: true, (ex: look at below)
   },
-  // retryOptions: {
+  // retryOptions: { // works
   //   auto: true
   //   numberOfRetriesBeforeBreak: 3
   // }
