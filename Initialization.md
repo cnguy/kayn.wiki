@@ -31,8 +31,13 @@ var k = new KindredAPI.Kindred({
   // [[500, 10], [30000, 600]]
   spread: true, // `false` for burst. Refer to `Rate Limiter` for more information.
   retryOptions: {
-    auto: false // NEW
+    auto: false,
+    // numberOfRetriesBeforeBreak: 3 // for this to work, make sure you have auto: true, (ex: look at below)
   },
+  // retryOptions: {
+  //   auto: true
+  //   numberOfRetriesBeforeBreak: 3
+  // }
   cache: new InMemoryCache(),
   // DEPRECATED // cacheOptions: CACHE_TYPES[0], // in memory,
   cacheTTL: {
