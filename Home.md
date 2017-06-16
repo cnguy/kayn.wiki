@@ -192,7 +192,7 @@ for working, copy-pastable examples.
 * In-memory (JS) cache with default settings on for quick scripts
 * Burst Rate Limiter
 
-This initialization's purpose should be fairly obvious; This is just for quickly starting on a project. You can always easily replace the QuickStart code with the code required for for initializing through the regular way (see below), and Kindred will work just fine.
+This initialization's purpose should be fairly obvious; This is just for quickly starting on a project. You can always easily replace the QuickStart code with the code required for initializing through the regular way (see below), and Kindred will work just fine.
 
 Start out with this if you want to make test calls right away to play around with the library and decide if you like it.
 
