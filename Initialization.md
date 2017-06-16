@@ -5,13 +5,13 @@ The fast way is through the [QuickStart](https://github.com/ChauTNguyen/kindred-
 The standard way is customizable, although it needs a bit of work still.
 
 ```javascript
-var KindredAPI = require('kindred-api')
+const KindredAPI = require('kindred-api')
 
-var RIOT_API_KEY = 'whatever'
-var REGIONS = KindredAPI.REGIONS
-var LIMITS = KindredAPI.LIMITS
-var InMemoryCache = KindredAPI.InMemoryCache
-var RedisCache = KindredAPI.RedisCache
+const RIOT_API_KEY = 'whatever'
+const REGIONS = KindredAPI.REGIONS
+const LIMITS = KindredAPI.LIMITS
+const InMemoryCache = KindredAPI.InMemoryCache
+const RedisCache = KindredAPI.RedisCache
 
 /*
   Default region for every method call is NA,
@@ -21,7 +21,7 @@ var RedisCache = KindredAPI.RedisCache
   To NOT use the built-in rate limiter, do NOT pass in anything
   into `limits`. Same if you don't want to use the cache (`cacheOptions`).
 */
-var k = new KindredAPI.Kindred({
+const k = new KindredAPI.Kindred({
   key: RIOT_API_KEY,
   defaultRegion: REGIONS.NORTH_AMERICA,
   debug: true, // shows status code + url on request. enables showKey and showHeaders. 
