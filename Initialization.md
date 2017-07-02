@@ -1,6 +1,6 @@
 There are two ways of initializing Kindred.
 
-The fast way is through the [QuickStart](https://github.com/ChauTNguyen/kindred-api/wiki) method.
+The fast way is through the [QuickStart](https://github.com/ChauTNguyen/kindred-api/wiki#quickstart) method.
 
 The standard way is customizable, although it needs a bit of work still.
 
