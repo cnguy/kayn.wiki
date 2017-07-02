@@ -46,10 +46,6 @@ const k = new KindredAPI.Kindred({
     // tl;dr. dont pass in cacheTTL and you get default cache timers I set up which are pretty good
   }
 })
-
-console.log(CACHE_TYPES)
-
-// ['in-memory-cache', 'redis']
 ```
 
 showHeaders on:
