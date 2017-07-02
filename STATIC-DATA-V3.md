@@ -25,10 +25,10 @@
 * Namespaced Functions: *Static.Champion.list*
 
 ```javascript
-k.Static.Champion.list({ champListData: 'all' }, KindredAPI.print)
+k.Static.Champion.list({ tags: 'all' }, KindredAPI.print)
 k.Static.Champion.list(KindredAPI.print)
 k.Static.Champion.list(REGIONS.KOREA, KindredAPI.print)
-k.Static.Champion.list({ champListData: 'all' }, REGIONS.KOREA, KindredAPI.print)
+k.Static.Champion.list({ tags: 'all' }, REGIONS.KOREA, KindredAPI.print)
 ```
 
 ### Object Param + Callback
@@ -40,7 +40,7 @@ k.Static.champions(KindredAPI.print)
 
 const koreaChampListConfig = {
   options: {
-    champListData: 'all'
+    tags: 'all'
   },
   region: REGIONS.KOREA
 }
@@ -69,7 +69,7 @@ k.Static.Champion.list(function (err, data) {
 
 ```javascript
 k.Static.Champion.by.id(497, REGIONS.KOREA, KindredAPI.print)
-k.Static.Champion.by.id(497, { champData: 'all' }, KindredAPI.print)
+k.Static.Champion.by.id(497, { tags: 'all' }, KindredAPI.print)
 ```
 
 ### Object Param + Callback
@@ -82,7 +82,7 @@ k.Static.champion({ id: 131 }, KindredAPI.print)
 const config = {
     id: 131,
     options: {
-        champData: 'enemytips',
+        tags: 'enemytips',
         version: '7.7.1'
     },
     region: REGIONS.KOREA
@@ -93,7 +93,7 @@ k.Static.champion(config, KindredAPI.print)
 const rakanConfig = {
   id: 497,
   options: {
-    champData: 'all'
+    tags: 'all'
   },
   region: REGIONS.BRAZIL
 }
@@ -117,7 +117,7 @@ k.Static.Item.list(REGIONS.KOREA)
 
 k.Static.Item.list(KindredAPI.print)
 
-k.Static.Item.list({ itemListData: 'all' }, KindredAPI.print)
+k.Static.Item.list({ tags: 'all' }, KindredAPI.print)
 ```
 
 ### Object Param + Callback
@@ -127,7 +127,7 @@ k.Static.Item.list({ itemListData: 'all' }, KindredAPI.print)
 ```javascript
 const config = {
     options: {
-        itemListData: 'gold'
+        tags: 'gold'
     },
     region: REGIONS.KOREA
 }
@@ -158,7 +158,7 @@ k.Static.items(KindredAPI.print)
 const config = {
     id: 3901,
     options: {
-        itemData: ['image', 'gold']
+        tags: ['image', 'gold']
     }
 }
 
@@ -236,12 +236,12 @@ k.Static.mapData()
 ```javascript
 k.Static.Mastery.list(KindredAPI.print)
 
-k.Static.Mastery.list({ masteryListData: 'image' })
+k.Static.Mastery.list({ tags: 'image' })
                 .then(data => console.log(data))
                 .catch(error => console.error(error))
 
-k.Static.Mastery.list({ masteryListData: 'image' }, KindredAPI.print)
-k.Static.Mastery.list({ masteryListData: 'image' }, REGIONS.KOREA, KindredAPI.print)
+k.Static.Mastery.list({ tags: 'image' }, KindredAPI.print)
+k.Static.Mastery.list({ tags: 'image' }, REGIONS.KOREA, KindredAPI.print)
 ```
 
 ### Object Param + Callback
@@ -254,7 +254,7 @@ k.Static.masteries(KindredAPI.print)
 const config = {
     region: REGIONS.BRAZIL,
     options: {
-        masteryListData: 'image'
+        tags: 'image'
     }
 }
 
@@ -271,14 +271,14 @@ k.Static.masteries(config, KindredAPI.print)
 ```javascript
 const id = 6323
 
-k.Static.Mastery.by.id(id, { masteryData: 'image' }, KindredAPI.print)
+k.Static.Mastery.by.id(id, { tags: 'image' }, KindredAPI.print)
 
 k.Static.Mastery.by.id(id)
  .then(data => console.log(data))
  .catch(error => console.error(error))
  
 const options = {
-    masteryData: ['image', 'sanitizedDescription']
+    tags: ['image', 'sanitizedDescription']
 }
 
 k.Static.Mastery.by.id(id, options, KindredAPI.print)
@@ -295,7 +295,7 @@ const config = {
     id: 6323,
     region: REGIONS.NORTH_AMERICA,
     options: {
-        masteryData: ['image', 'sanitizedDescription']
+        tags: ['image', 'sanitizedDescription']
     }
 }
 
@@ -358,7 +358,7 @@ k.Static.realmData().then(data => console.log(data))
 * Namespaced Functions: *Static.Rune.list*
 
 ```javascript
-k.Static.Rune.list({ runeListData: 'image' }, KindredAPI.print)
+k.Static.Rune.list({ tags: 'image' }, KindredAPI.print)
 ```
 
 ### Object Param + Callback
@@ -370,7 +370,7 @@ k.Static.runes().then(data => console.log(data))
 
 const config = {
     options: {
-        runeListData: ['basic', 'sanitizedDescription']
+        tags: ['basic', 'sanitizedDescription']
     },
     region: REGIONS.KOREA
 }
@@ -388,7 +388,7 @@ k.Static.runes(config, KindredAPI.print)
 ```javascript
 const rune = 10002
 
-k.Static.Rune.by.id(rune, { runeData: 'image' }, KindredAPI.print)
+k.Static.Rune.by.id(rune, { tags: 'image' }, KindredAPI.print)
 k.Static.Rune.by.id(rune)
  .then(data => console.log(data))
  .catch(error => console.error(error))
@@ -404,7 +404,7 @@ k.Static.rune({ id: 10002 }, KindredAPI.print)
 const config = {
     id: 10001,
     options: {
-        runeData: 'image',
+        tags: 'image',
         version: '7.9.1'
     },
     region: REGIONS.KOREA
@@ -435,7 +435,7 @@ k.Static.SummonerSpell.list({ dataById: true }, REGIONS.KOREA, KindredAPI.print)
 k.Static.spells(KindredAPI.print)
 
 const options = {
-    spellListData: 'cost',
+    tags: 'cost',
     dataById: true
 }
 
@@ -451,7 +451,7 @@ k.Static.spells({ options }, KindredAPI.print)
 
 ```javascript
 const spell = 3
-k.Static.SummonerSpell.by.id(spell, { spellData: 'cooldown' }, KindredAPI.print)
+k.Static.SummonerSpell.by.id(spell, { tags: 'cooldown' }, KindredAPI.print)
 k.Static.SummonerSpell.by.id(spell, KindredAPI.print)
 k.Static.SummonerSpell.by.id(spell, REGIONS.KOREA, KindredAPI.print)
 ```
@@ -469,7 +469,7 @@ const config = {
     id: 31,
     region: REGIONS.BRAZIL,
     options: {
-        spellData: 'cooldown'
+        tags: 'cooldown'
     }
 }
 
