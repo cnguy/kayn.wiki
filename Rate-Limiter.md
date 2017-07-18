@@ -1,6 +1,6 @@
-[Method Rate Limiting](#method-rate-limiting)
-[Burst](#burst)
-[Spread](#spread)
+1. [Method Rate Limiting](#method-rate-limiting)
+2. [Burst](#burst)
+3. [Spread](#spread)
 
 ### Method Rate Limiting
 
