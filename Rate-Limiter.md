@@ -1,3 +1,7 @@
+[Method Rate Limiting](#method-rate-limiting)
+[Burst](#burst)
+[Spread](#spread)
+
 ### Method Rate Limiting
 
 [Riot Method Limits](https://developer.riotgames.com/rate-limiting.html)
