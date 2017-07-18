@@ -44,7 +44,8 @@ const k = new KindredAPI.Kindred({
   cacheTTL: {
     // refer to `Caching` section to see how to pass in your own timers
     // tl;dr. dont pass in cacheTTL and you get default cache timers I set up which are pretty good
-  }
+  },
+  // refer to https://github.com/ChauTNguyen/kindred-api/wiki/Rate-Limiter#method-rate-limiting for passing in customized method rate limits
 })
 ```
 
