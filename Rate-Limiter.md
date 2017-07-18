@@ -43,6 +43,8 @@ There are currently two forms of rate limiter (both quite primitive).
 
 ### Make sure to check out some simple [benchmarks](https://github.com/ChauTNguyen/kindred-api/wiki/Benchmarks) here.
 
+# USE SPREAD FOR PRODUCTION
+
 # Burst
 
 Burst is the default rate limiter.
