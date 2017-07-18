@@ -1,4 +1,12 @@
 ### Method Rate Limiting
+
+[Riot Method Limits](https://developer.riotgames.com/rate-limiting.html)
+
+kindred-api now respects method the above rate-limits. It's set by default.
+
+However, users can set their own method rate limits if they want.
+This is useful in the case that Riot updates the rate limits, and that I'm MIA.
+
 ```javascript
 const methodTypes = KindredAPI.METHOD_TYPES
 
