@@ -1,3 +1,29 @@
+### Method Rate Limiting
+```javascript
+const methodTypes = KindredAPI.METHOD_TYPES
+
+const k = new KindredAPI.Kindred({
+  key: 'fakeKey',
+  defaultRegion: KindredAPI.REGIONS.NORTH_AMERICA,
+  limits: [[500, 10], [30000, 600]], // basic prod key
+  debug: true,
+  // showKey: true,
+  //showDebug: true,
+  retryOptions: {
+    auto: false, // true by default
+    numberOfRetriesBeforeBreak: 3 // infinite by default
+  },
+  timeout: 1000,
+  showHeaders: true,
+  cache: new KindredAPI.InMemoryCache(),
+  // cacheTTL default if not passed in and cache is passed in
+  methodLimits: {
+    [methodTypes.GET_SUMMONER_BY_NAME]: 3, // limits this endpoint to 3 requests per 10s
+    [methodTypes.GET_MATCH]: 1000 // limits this endpoint to 1000 requests per 10s
+  }
+})
+```
+
 There are currently two forms of rate limiter (both quite primitive).
 
 1. [Burst](#burst)
@@ -116,29 +142,3 @@ This should output something like ```api: 15779.552ms```, unlike in the Burst ex
 Note, if you sent the maximum number of requests (20 instead of 15), you would be at around ```api: 20000ms``` naturally.
 
 The next burst example should output something like ```api: 109209.904ms```. There's an extra 9 seconds here, but I'm pretty sure this is because of code execution time and faulty math. Nonetheless, the requests are still spread out.
-
-### Method Rate Limiting
-```javascript
-const methodTypes = KindredAPI.METHOD_TYPES
-
-const k = new KindredAPI.Kindred({
-  key: 'fakeKey',
-  defaultRegion: KindredAPI.REGIONS.NORTH_AMERICA,
-  limits: [[500, 10], [30000, 600]], // basic prod key
-  debug: true,
-  // showKey: true,
-  //showDebug: true,
-  retryOptions: {
-    auto: false, // true by default
-    numberOfRetriesBeforeBreak: 3 // infinite by default
-  },
-  timeout: 1000,
-  showHeaders: true,
-  cache: new KindredAPI.InMemoryCache(),
-  // cacheTTL default if not passed in and cache is passed in
-  methodLimits: {
-    [methodTypes.GET_SUMMONER_BY_NAME]: 3, // limits this endpoint to 3 requests per 10s
-    [methodTypes.GET_MATCH]: 1000 // limits this endpoint to 1000 requests per 10s
-  }
-})
-```
