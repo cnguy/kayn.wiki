@@ -63,21 +63,21 @@ k.Summoner.get({ accId }, KindredAPI.print)
 // Want to use more regular-looking functions? Scroll to the `Standard Functions` section!
 
 const config = {
-    id: 6323,
-    region: REGIONS.NORTH_AMERICA,
-    options: {
-        masteryData: ['image', 'sanitizedDescription']
-    }
+  id: 6323,
+  region: REGIONS.NORTH_AMERICA,
+  options: {
+      tags: ['image', 'sanitizedDescription']
+  }
 }
 
 k.Static.mastery(config, KindredAPI.print)
 
 const matchlistConfig = {
-    name: 'Contractz',
-    options: {
-        queue: QUEUES.TEAM_BUILDER_RANKED_SOLO, // 420
-        champion: 67
-    }
+  name: 'Contractz',
+  options: {
+      queue: QUEUES.TEAM_BUILDER_RANKED_SOLO, // 420
+      champion: 67
+  }
 }
 
 k.Matchlist.get(matchlistConfig, KindredAPI.print)
@@ -85,7 +85,7 @@ k.Matchlist.get(matchlistConfig, KindredAPI.print)
 const runesConfig = {
   options: {
     locale: 'es_ES',
-    runeListData: 'stats'
+    tags: 'stats'
   },
   region: REGIONS.NORTH_AMERICA
 }
@@ -94,7 +94,7 @@ k.Static.runes(runesConfig, KindredAPI.print)
 
 const championsConfig = {
   options: {
-    champListData: 'all',
+    tags: 'all',
     version: '7.9.1'
   }
 }
@@ -103,7 +103,7 @@ k.Static.champions(championsConfig, KindredAPI.print)
 
 const koreaChampListConfig = {
   options: {
-    champListData: 'all'
+    tags: 'all'
   },
   region: REGIONS.KOREA
 }
@@ -220,7 +220,7 @@ k.Summoner.by.name('Contractz', REGIONS.NORTH_AMERICA, KindredAPI.print)
 const runesConfig = {
   options: {
     locale: 'es_ES',
-    runeListData: 'stats'
+    tags: 'stats'
   },
   region: REGIONS.NORTH_AMERICA,
 }
@@ -276,7 +276,7 @@ k.Summoner.matchHistory({ name }, KindredAPI.print) // recent matches (20)
 
 const koreaChampListConfig = {
   options: {
-    champListData: 'all'
+    tags: 'all'
   },
   region: REGIONS.KOREA
 }
@@ -298,12 +298,12 @@ k.Static.champion(rakanConfig)
         .catch(err => console.error(err))
 
 k.Static.Champion
-        .list({ champListData: 'all' }, REGIONS.KOREA)
+        .list({ tags: 'all' }, REGIONS.KOREA)
         .then(data => console.log(data))
         .catch(error => console.error(error))
 
 k.Static.Champion
-        .by.id(497, { champData: 'all' })
+        .by.id(497, { tags: 'all' })
         .then(data => console.log(data))
         .catch(error => console.error(err))
 ```
@@ -312,7 +312,9 @@ k.Static.Champion
 
 ## No header validation.
 
-## Allow users to ignore timeout-related issues.
+It'd be cool if we could do something like this [library](https://github.com/NitashEU/zed.gg). Adjusting the headers on the first request would be really useful for scripts and all that to prevent rate-limiting (especially when they have high production limits) on app/script restart.
+
+## [~~Allow users to ignore timeout-related issues.~~ (ADDED 2.0.67)](https://github.com/ChauTNguyen/kindred-api/commit/b8fec78fe0283e515a4845edcb193f59ecbe6e07)
 
 ## [~~Burst rate limiter would not work well for production.~~ (FIXED 2.0.39)](https://github.com/ChauTNguyen/kindred-api/commit/8089717995d42ae2b222b18c57f79c0fb8e11a27)
 
