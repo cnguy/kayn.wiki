@@ -1,5 +1,9 @@
 [docs](https://developer.riotgames.com/api-methods/#static-data-v3)
 
+[2.0.67](https://github.com/ChauTNguyen/kindred-api/commit/9cc9bf6123f0622126391901be48366d2ff64c1f) - All `champListData/runeList`-like options has been renamed to `tags`.
+
+`tags` can take in an array or a single string.
+
 * [Retrieves champion list](#retrieves-champion-list)
 * [Retrieves champion by ID.](#retrieves-champion-by-id)
 * [Retrieves item list.](#retrieves-item-list)
