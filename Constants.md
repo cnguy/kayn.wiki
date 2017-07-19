@@ -7,5 +7,5 @@ Converts queues into string representation for usage with Challenger / Master le
 For setting cacheTTL during initialization.
 ## [LIMITS](https://github.com/ChauTNguyen/kindred-api/blob/master/src/constants/limits.js)
 ## [REGIONS](https://github.com/ChauTNguyen/kindred-api/blob/master/src/constants/regions.js)
-## [CACHE_TYPES](https://github.com/ChauTNguyen/kindred-api/blob/master/src/constants/caches.js)
-For initializing caches (I'll provide a better way in the near future).
+## ~~[CACHE_TYPES](https://github.com/ChauTNguyen/kindred-api/blob/master/src/constants/caches.js)
+For initializing caches (I'll provide a better way in the near future).~~ Import InMemoryCache or RedisCache instead.
