@@ -41,7 +41,8 @@ var k = new KindredAPI.Kindred({
   debug: true, // you can see if you're retrieving from cache with lack of requests showing
   showKey: true, // puts key in the debug urls so that you can easily open the urls in your browser
   limits: [ [10, 10], [500, 600] ],
-  cacheOptions: CACHE_TYPES[0], // in-memory
+  cache: new KindredAPI.InMemoryCache(),
+  // deprecated 2.0.61 cacheOptions: CACHE_TYPES[0], // in-memory 
   cacheTTL: {
     // All values in SECONDS.
     CHAMPION: whatever,
