@@ -8,6 +8,8 @@
 
 kindred-api now respects method the above rate-limits in [2.0.69](https://github.com/ChauTNguyen/kindred-api/commit/c3b3a794ff912b389d3ff535a4ef1b96f3c22a58). It's set by default with initialization, and the defaults are the values in the table of Riot Method Limits above.
 
+edit July 21: As of 2.0.69 it does NOT support method rate limiting per region. This was an oversight. Will fix in 2.0.70. :)
+
 However, users can set their own method rate limits if they want.
 This is useful in the case that Riot updates the rate limits, and that I'm MIA.
 
