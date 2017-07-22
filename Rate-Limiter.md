@@ -33,7 +33,7 @@ k.Summoner.get({ name: 'Contractz' }, counter)
 setTimeout(() => {
   k.Summoner.get({ name: 'sktt1peanut', region: 'kr' }, counter)
   k.Summoner.get({ name: 'sktt1peanut', region: 'kr' }, counter)
-}, 10)
+}, 9000)
 // 20 seconds
 // because the first na request will process immediately
 // and cause the second na request to sleep for 10 seconds
