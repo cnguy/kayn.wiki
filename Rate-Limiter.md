@@ -19,7 +19,7 @@ const k = new Kindred({
   debug: true,
   showKey: true,
   methodLimits: {
-    [METHOD_TYPES.GET_SUMMONER_BY_NAME]: 1
+    [METHOD_TYPES.GET_SUMMONER_BY_NAME]: 1 // 1 request per region per 10 seconds
   }
 })
 let count = 4
