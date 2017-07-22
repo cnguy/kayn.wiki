@@ -9,6 +9,41 @@
 kindred-api now respects method the above rate-limits in [2.0.69](https://github.com/ChauTNguyen/kindred-api/commit/c3b3a794ff912b389d3ff535a4ef1b96f3c22a58). It's set by default with initialization, and the defaults are the values in the table of Riot Method Limits above.
 
 edit July 21: As of 2.0.69 it does NOT support method rate limiting per region. This was an oversight. Will fix in 2.0.70. :)
+edit July 21: As of 2.0.70 it does support method rate limiting per region.
+
+```javascript
+const k = new Kindred({
+  key: DEV_KEY,
+  defaultRegion: REGIONS.NORTH_AMERICA,
+  limits: [[20, 1], [100, 120]],
+  debug: true,
+  showKey: true,
+  methodLimits: {
+    [METHOD_TYPES.GET_SUMMONER_BY_NAME]: 1
+  }
+})
+let count = 4
+function counter(err, data) {
+  if (err) console.error(err)
+  else if (--count === 0) console.timeEnd('done')
+}
+console.time('done')
+k.Summoner.get({ name: 'Contractz' }, counter)
+k.Summoner.get({ name: 'Contractz' }, counter)
+setTimeout(() => {
+  k.Summoner.get({ name: 'sktt1peanut', region: 'kr' }, counter)
+  k.Summoner.get({ name: 'sktt1peanut', region: 'kr' }, counter)
+}, 10)
+// 20 seconds
+// because the first na request will process immediately
+// and cause the second na request to sleep for 10 seconds
+// a timeout is then set to stall out the batch of kr requests.
+// however, it's only for 9 seconds
+// which means that that request will process immediately
+// and set the next kr request to wait for 10 more seconds
+// immediately 1 second after, the second na request finishes
+// and then 10 seconds later the second kr request finishes :)
+```
 
 However, users can set their own method rate limits if they want.
 This is useful in the case that Riot updates the rate limits, and that I'm MIA.
