@@ -158,7 +158,7 @@ var k = new KindredAPI.Kindred({
   key: RIOT_API_KEY,
   defaultRegion: REGIONS.NORTH_AMERICA,
   debug: true,
-  limits: LIMITS.DEV,
+  limits: LIMITS.OLD_DEV,
   spread: true, // this!
   cacheOptions: CACHE_TYPES[0]
 })
