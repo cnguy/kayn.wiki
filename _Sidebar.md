@@ -20,7 +20,6 @@
 ## Endpoints
 * [CHAMPION-MASTERY-V3][champion-mastery-v3]
 * [CHAMPION-V3][champion-v3]
-* [GAME-V1.3 (removed/deprecated)][game-v1.3]
 * [LEAGUE-V3][league-v3]
 * [LOL-STATUS-V3][lol-status-v3]
 * [MASTERIES-V3][masteries-v3]
@@ -28,7 +27,6 @@
 * [RUNES-V3][runes-v3]
 * [SPECTATOR-V3][spectator-v3]
 * [STATIC-DATA-V3][static-data-v3]
-* [STATS-V1.3 (removed/deprecated)][stats-v1.3]
 * [SUMMONER-V3][summoner-v3]
 * [TOURNAMENT-V3][tournament-v3]
 
