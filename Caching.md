@@ -81,3 +81,19 @@ k.Summoner.by.name('Contractz')
 ### Redis Cache Example in an Issue
 
 https://github.com/ChauTNguyen/kindred-api/issues/22
+
+```javascript
+const nonDefaultRedis = new RedisCache({
+  host: '192.168.0.1',
+  port: '5005',
+  keyPrefix: 'helloWorld-',
+})
+
+const productionWithNonDefaultRedis = new Kindred({
+  key: 'myProductionRitoAPIKey',
+  limits: [[1500, 10], [90000, 600]],
+  spread: true,
+  timeout: 5000,
+  cache: nonDefaultRedis,
+})
+```
