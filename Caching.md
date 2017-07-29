@@ -1,5 +1,5 @@
 Right now, the library supports in-memory (JS) caching as well as
-caching with Redis. These are the default timers that made sense to me.
+caching with Redis (see end). These are the default timers that made sense to me.
 
 ```javascript
 const endpointCacheTimers = {
@@ -77,3 +77,5 @@ k.Summoner.by.name('Contractz')
  .then(data => k.Summoner.by.name('Contractz'))
  .catch(error => console.error(error))
 ```
+
+https://github.com/ChauTNguyen/kindred-api/issues/22#issuecomment-318830918
