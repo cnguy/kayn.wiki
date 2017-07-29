@@ -78,7 +78,9 @@ k.Summoner.by.name('Contractz')
  .catch(error => console.error(error))
 ```
 
-### Redis Cache Example in an Issue
+# Redis Cache Example
+
+There are only 3 options at the moment: host, port, and keyPrefix.
 
 https://github.com/ChauTNguyen/kindred-api/issues/22
 
