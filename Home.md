@@ -121,6 +121,7 @@ const wowomg = new Kindred({
   defaultRegion: REGIONS.NORTH_AMERICA,
   limits: LIMITS.DEV, // [[20, 1], [100, 120]] 20 reqs/1s. 100 reqs/2m.
   debug: true,
+  showHeaders: true,
   timeout: 10000, // 10 seconds
   cache: new InMemoryCache()
 })
@@ -149,6 +150,20 @@ const production = new Kindred({
   spread: true, // setting spread to true will help prevent timeout/econreset errors
   timeout: 100000,
   cache: new RedisCache()
+}) // note, as of 2.0.74, you can no set your config like this:
+
+const nonDefaultRedis = new RedisCache({
+  host: '192.168.0.1',
+  port: '5005',
+  keyPrefix: 'helloWorld-',
+})
+
+const productionWithNonDefaultRedis = new Kindred({
+  key: 'myProductionRitoAPIKey',
+  limits: [[1500, 10], [90000, 600]],
+  spread: true,
+  timeout: 5000,
+  cache: nonDefaultRedis,
 })
 
 // these are mostly the core configuration options.
@@ -165,7 +180,7 @@ const zxcv = new Kindred({
 })
 
 // now, if you hit an error that isn't a 404, it'll only retry
-// up to N more time -- in this case, 3.
+// up to N more times -- in this case, 3.
 // without this, you'll have a request constantly allocated
 // to Riot's 500 internal service error (which happens quite frequently!)
 
