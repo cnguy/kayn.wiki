@@ -80,7 +80,7 @@ k.Summoner.by.name('Contractz')
 
 # Redis Cache Example
 
-There are only 3 options that are set by default at the moment: host, port, and keyPrefix.
+There are only 3 options that are set by default at the moment: host, port, and keyPrefix. If you initialize the RedisCache without options, the default redis options will be set and the key prefix will be "kindredAPI-".
 
 https://github.com/ChauTNguyen/kindred-api/issues/22
 
