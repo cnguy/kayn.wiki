@@ -78,4 +78,6 @@ k.Summoner.by.name('Contractz')
  .catch(error => console.error(error))
 ```
 
+### Redis Cache Example in an Issue
+
 https://github.com/ChauTNguyen/kindred-api/issues/22#issuecomment-318830918
