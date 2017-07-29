@@ -84,6 +84,8 @@ There are only 3 options that are set by default at the moment: host, port, and 
 
 https://github.com/ChauTNguyen/kindred-api/issues/22
 
+Here is an example for initializing with different options.
+
 ```javascript
 const nonDefaultRedis = new RedisCache({
   host: '192.168.0.1',
