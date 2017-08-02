@@ -27,7 +27,7 @@ const endpointCacheTimers = {
 }
 ```
 
-If you pass in cacheOptions, but not how long you want each type of request
+If you pass in a 'cache' (InMemoryCache, RedisCache, or your own impl), but not how long you want each type of request
 to be cached (cacheTTL object), then by default you'll use the above timers.
 
 To pass in your own custom timers, initialize Kindred like this:
