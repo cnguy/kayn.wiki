@@ -12,7 +12,7 @@ Note that this section has two different namespaces (Match and Matchlist).
 
 ### Standard Params
 
-* getMatchById(id, [region], [cb])
+* getMatchById(id, [options], [region], [cb])
 * Namespaced Functions: *Match.by.id*
 
 ```javascript
