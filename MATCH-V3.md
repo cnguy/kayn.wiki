@@ -17,6 +17,7 @@ Note that this section has two different namespaces (Match and Matchlist).
 
 ```javascript
 k.Match.by.id(2392431795, KindredAPI.print)
+k.Match.by.id(2392431795, { forAccountId: 2392431795 }, KindredAPI.print) 
 ```
 
 ### Object Param + Callback
@@ -25,6 +26,14 @@ k.Match.by.id(2392431795, KindredAPI.print)
 
 ```javascript
 k.Match.get({ id: 2482174957 }, KindredAPI.print)
+k.Match.get({
+  id: 2478544123,
+  options: {
+    forAccountId: 31643150,
+    forPlatformId: 'NA1'
+  }
+}).then(data => console.log(data))
+  .catch(err => console.error(err))
 ```
 
 # Get matchlist for ranked games played on given account ID and platform ID and filtered using given filter parameters.
