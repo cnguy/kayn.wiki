@@ -19,7 +19,6 @@ const endpointCacheTimers = {
     but should still be cached much differently and so I still provide this option.
   */
   RUNES_MASTERIES: cacheTimers.WEEK,
-  SPECTATOR: cacheTimers.NONE,
   STATS: cacheTimers.HOUR,
   SUMMONER: cacheTimers.DAY,
   TOURNAMENT_STUB: cacheTimers.HOUR, // TODO: ??
