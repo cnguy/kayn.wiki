@@ -8,7 +8,6 @@ const endpointCacheTimers = {
   CHAMPION_MASTERY: cacheTimers.SIX_HOURS,
   CURRENT_GAME: cacheTimers.NONE,
   FEATURED_GAMES: cacheTimers.NONE,
-  GAME: cacheTimers.HOUR,
   LEAGUE: cacheTimers.SIX_HOURS,
   STATIC: cacheTimers.MONTH,
   STATUS: cacheTimers.NONE,
