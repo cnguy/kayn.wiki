@@ -27,12 +27,13 @@ Node.js League of Legends v3 API wrapper with built-in rate-limiting (enforced p
     * **Retries** on 429 and >= 500 **until all calls are successful**.
     * **Follows and respects retry headers**.
 * Built-in **parameter checks** so you can hopefully refer to documentation less! :)
-    * Checks type of parameters (id, name, account id).
-    * Checks if you're not passing valid query parameters!
+    * Checks type of function parameters (id, name, account id, queue, etc) when running. Using TypeScript will allow you to catch this without the need to run the program though.
+    * Checks if you're not passing valid query parameters! Object query parameter types are not checked though (unless you're using TypeScript).
 * Built-in **caching** (in-memory and Redis).
     * **Customized expiration timers**. You can set a timer for each endpoint type. Refer to [Caching](https://github.com/ChauTNguyen/kindred-api/wiki/Caching) for more info.
 * Designed to be simple but convenient. For example, you can call an exclusively by-id endpoint (such as grabbing the runes of a player) **with just the summoner name**.
-* Tons of config (showing debug, configurable number of retries, turning off auto-retry, changing method rate limits, etcetc). Check out [Initialization](https://github.com/ChauTNguyen/kindred-api/wiki/Initialization) for all configs.
+* **Tons of config** (showing debug, configurable number of retries, turning off auto-retry, changing method rate limits, etcetc). Check out [Initialization](https://github.com/ChauTNguyen/kindred-api/wiki/Initialization) for all configs.
+* **Supports Typescript**; Just simply install kindred-api and the types should be automatically handled. Check out examples [here](https://github.com/ChauTNguyen/kindred-api/tree/master/typings). The code and types are still messy (there is a lot of duplicate code), and static endpoint methods do not return objects with types yet unfortunately. I will fix all of these issues over time.
 
 # Introduction
 
@@ -150,7 +151,7 @@ const production = new Kindred({
   spread: true, // setting spread to true will help prevent timeout/econreset errors
   timeout: 100000,
   cache: new RedisCache()
-}) // note, as of 2.0.74, you can no set your config like this:
+}) // note, as of 2.0.74, you can now set your config like this:
 
 const nonDefaultRedis = new RedisCache({
   host: '192.168.0.1',
@@ -475,12 +476,12 @@ It'd be cool if we could do something like this [library](https://github.com/Nit
 
 ## [~~Burst rate limiter would not work well for production.~~ (FIXED 2.0.39)](https://github.com/ChauTNguyen/kindred-api/commit/8089717995d42ae2b222b18c57f79c0fb8e11a27)
 
-Good explanation by Matviy##4429 in #RiotAPIDevCommunity
+### Good explanation by Matviy#4429 in #RiotAPIDevCommunity on Discord
 
-```
-The issue with the "burst and stop" method is that the API queues all incoming requests and can only process them so fast. If the requests get stale in the queue (few seconds), then the API won't even try processing them and will just return an error 500 instead.
-You'll see this if you burst more than a few hundred requests or so at once, a couple will go through, and then suddenly you'll get a few hundred 500 errors all at once
-```
+
+> The issue with the "burst and stop" method is that the API queues all incoming requests and can only process them so fast. If the requests get stale in the queue (few seconds), then the API won't even try processing them and will just return an error 500 instead.
+> You'll see this if you burst more than a few hundred requests or so at once, a couple will go through, and then suddenly you'll get a few hundred 500 errors all at once
+
 
 This is now in the [TODO](https://github.com/ChauTNguyen/kindred-api/blob/master/TODO.md).
 
